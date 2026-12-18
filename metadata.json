@@ -1,0 +1,6 @@
+{
+  "name": "Codecontenu — Portfolio éditorial",
+  "description": "Portfolio personnel de Codecontenu, administrateur web et développeur IA basé à Paris. Projets web, guides numériques Chariow, services transparents et contenus vidéo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
