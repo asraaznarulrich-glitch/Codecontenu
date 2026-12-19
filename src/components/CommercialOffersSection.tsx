@@ -1,19 +1,27 @@
-import { ArrowRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowRight, Check, Eye, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { COMMERCIAL_OFFERS } from '../data/commercial';
 import { buildWhatsAppUrl } from '../data/socials';
 import { SectionHeading } from './SectionHeading';
 
+const OFFER_TO_SERVICE_ID: Record<string, string> = {
+  'portfolio-professionnel': 'site-vitrine',
+  'site-vitrine-offre': 'site-vitrine',
+  'landing-page-offre': 'page-de-vente',
+};
+
 interface CommercialOffersSectionProps {
   number?: string;
   showSeeAllLink?: boolean;
   onSeeAll?: () => void;
+  onViewService?: (serviceId: string) => void;
 }
 
 export function CommercialOffersSection({
   number = '03',
   showSeeAllLink = false,
   onSeeAll,
+  onViewService,
 }: CommercialOffersSectionProps) {
   const { locale, t } = useLanguage();
   const isFr = locale === 'fr';
@@ -101,12 +109,12 @@ export function CommercialOffersSection({
                 ))}
               </ul>
 
-              <div className="mt-auto pt-4 border-t border-[#DDD5C7]/80 dark:border-[#2E2A25]">
+              <div className="mt-auto pt-4 border-t border-[#DDD5C7]/80 dark:border-[#2E2A25] flex flex-col gap-2.5">
                 <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 text-[14px] font-medium rounded-sm transition-colors whitespace-nowrap ${
+                  className={`w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-[14px] font-medium rounded-sm transition-colors whitespace-nowrap ${
                     offer.recommended
                       ? 'bg-[#1F4A3E] dark:bg-[#7EB8A6] text-[#F6F2EA] dark:text-[#131210] hover:bg-[#17382F] dark:hover:bg-[#91C8B7]'
                       : 'border border-[#1B1917]/30 dark:border-[#F3EFE6]/30 text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#1F4A3E] hover:border-[#1F4A3E] hover:text-[#F6F2EA] dark:hover:bg-[#7EB8A6] dark:hover:border-[#7EB8A6] dark:hover:text-[#131210]'
@@ -115,6 +123,31 @@ export function CommercialOffersSection({
                   <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{isFr ? 'Commander ce service' : 'Order this service'}</span>
                 </a>
+
+                {(() => {
+                  const targetServiceId = OFFER_TO_SERVICE_ID[offer.id] ?? 'site-vitrine';
+                  return (
+                    <a
+                      href={`/services/${targetServiceId}`}
+                      onClick={(e) => {
+                        if (
+                          onViewService &&
+                          !e.metaKey &&
+                          !e.ctrlKey &&
+                          !e.shiftKey &&
+                          e.button === 0
+                        ) {
+                          e.preventDefault();
+                          onViewService(targetServiceId);
+                        }
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 text-[13px] font-medium text-[#5A544B] dark:text-[#B3AB9C] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] transition-colors whitespace-nowrap"
+                    >
+                      <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>{t.services.viewBtn}</span>
+                    </a>
+                  );
+                })()}
               </div>
             </article>
           );

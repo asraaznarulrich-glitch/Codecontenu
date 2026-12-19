@@ -126,6 +126,41 @@ export interface ServiceItem {
   steps: ServiceStepDetail[];
 }
 
+export interface ServiceComparisonRow {
+  criterion: LocalizedText;
+  diy: LocalizedText;
+  codecontenu: LocalizedText;
+  agency: LocalizedText;
+}
+
+export interface ServiceDeepDive {
+  whyLead: LocalizedText;
+  whyParagraph: LocalizedText;
+  problemsSolved: {
+    fr: string[];
+    en: string[];
+  };
+  benefits: {
+    fr: string[];
+    en: string[];
+  };
+  idealFor: {
+    fr: string[];
+    en: string[];
+  };
+  prerequisites: {
+    fr: string[];
+    en: string[];
+  };
+  comparisonColumns: {
+    diy: LocalizedText;
+    codecontenu: LocalizedText;
+    agency: LocalizedText;
+  };
+  comparisonRows: ServiceComparisonRow[];
+  relatedIds: string[];
+}
+
 export interface ProcessStep {
   number: string;
   title: LocalizedText;

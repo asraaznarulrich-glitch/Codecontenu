@@ -104,9 +104,8 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#DDD5C7] dark:border-[#2E2A25] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[12px] text-[#5A544B] dark:text-[#B3AB9C]">
+        <div className="mt-12 pt-6 border-t border-[#DDD5C7] dark:border-[#2E2A25] text-[12px] text-[#5A544B] dark:text-[#B3AB9C]">
           <p>{t.footer.copyright}</p>
-          <p>{t.footer.privacyLine}</p>
         </div>
       </div>
     </footer>

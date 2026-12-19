@@ -41,10 +41,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
       <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 sm:pt-16 lg:pt-20 pb-10 sm:pb-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-[13px] text-[#5A544B] dark:text-[#B3AB9C] tracking-[0.02em] mb-5">
-              {t.home.eyebrow}
-            </p>
-
             <h1 className="font-serif font-normal text-[clamp(3.1rem,6.4vw,5.25rem)] leading-[1.02] tracking-[-0.025em] text-[#1B1917] dark:text-[#F3EFE6]">
               Code<em className="italic font-normal text-[#1F4A3E] dark:text-[#7EB8A6]">contenu</em>
             </h1>
@@ -207,6 +203,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         number="03"
         showSeeAllLink
         onSeeAll={() => onNavigate('/services')}
+        onViewService={(serviceId) => onNavigate('/services', { viewServiceId: serviceId })}
       />
 
       {/* Section 04: How we work — 4 steps */}

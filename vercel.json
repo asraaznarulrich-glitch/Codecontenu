@@ -1,5 +1,8 @@
 {
   "rewrites": [
-    { "source": "/((?!api/|books/|assets/|sitemap\\.xml|robots\\.txt).*)", "destination": "/index.html" }
+    {
+      "source": "/((?!api/|books/|assets/|sitemap\\.xml|robots\\.txt|og-codecontenu\\.png|favicon\\.svg).*)",
+      "destination": "/index.html"
+    }
   ]
 }

@@ -4,25 +4,21 @@ import { BriefForm } from '../components/BriefForm';
 import { CollaborationTermsSection } from '../components/CollaborationTermsSection';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServiceCard } from '../components/ServiceCard';
-import { ServiceWalkthroughSection } from '../components/ServiceWalkthroughSection';
 import { useLanguage } from '../contexts/LanguageContext';
 import { PROCESS_STEPS, SERVICE_FAQ, SERVICES } from '../data/services';
 
 interface ServicesPageProps {
   initialBriefServiceId?: string;
-  initialViewServiceId?: string;
+  onViewService: (serviceId: string) => void;
 }
 
 export function ServicesPage({
   initialBriefServiceId,
-  initialViewServiceId,
+  onViewService,
 }: ServicesPageProps) {
   const { locale, t } = useLanguage();
   const [selectedServiceId, setSelectedServiceId] = useState<string | undefined>(
     initialBriefServiceId
-  );
-  const [activeWalkthroughId, setActiveWalkthroughId] = useState<string>(
-    initialViewServiceId || SERVICES[0].id
   );
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const briefSectionRef = useRef<HTMLElement>(null);
@@ -30,43 +26,16 @@ export function ServicesPage({
   useEffect(() => {
     if (initialBriefServiceId) {
       setSelectedServiceId(initialBriefServiceId);
-      setActiveWalkthroughId(initialBriefServiceId);
       setTimeout(() => {
         briefSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 120);
     }
   }, [initialBriefServiceId]);
 
-  useEffect(() => {
-    if (initialViewServiceId) {
-      setActiveWalkthroughId(initialViewServiceId);
-      setTimeout(() => {
-        document.getElementById('service-steps')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      }, 120);
-    }
-  }, [initialViewServiceId]);
-
   const handleSelectBrief = (serviceId: string) => {
     setSelectedServiceId(serviceId);
-    setActiveWalkthroughId(serviceId);
     briefSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-
-  const handleViewService = (serviceId: string) => {
-    setActiveWalkthroughId(serviceId);
-    setTimeout(() => {
-      document.getElementById('service-steps')?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    }, 40);
-  };
-
-  const activeService =
-    SERVICES.find((s) => s.id === activeWalkthroughId) ?? SERVICES[0];
 
   return (
     <div className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-12 sm:pt-16 lg:pt-20 pb-8">
@@ -91,30 +60,22 @@ export function ServicesPage({
         </div>
       </div>
 
-      {/* 8 Services grid — clickable cards with dual buttons */}
+      {/* 8 Services grid — clicking a card or "Voir" navigates to /services/:id */}
       <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
         {SERVICES.map((service) => (
           <ServiceCard
             key={service.id}
             service={service}
-            isActive={service.id === activeService.id}
             onSelectBrief={handleSelectBrief}
-            onViewService={handleViewService}
+            onViewService={onViewService}
           />
         ))}
       </div>
 
-      {/* Section 01: Interactive step-by-step web-style screens for the selected service */}
-      <ServiceWalkthroughSection
-        activeService={activeService}
-        onSelectService={(id) => setActiveWalkthroughId(id)}
-        onSendBrief={handleSelectBrief}
-      />
-
-      {/* Section 02: How it works — 4 steps */}
+      {/* Section 01: How it works — 4 steps */}
       <section className="mt-20 sm:mt-24 pt-14 border-t border-[#DDD5C7] dark:border-[#2E2A25]">
         <SectionHeading
-          number={t.services.processNumber}
+          number="01"
           prefix={t.services.processPrefix}
           italicWord={t.services.processItalic}
           className="mb-10"
@@ -137,11 +98,11 @@ export function ServicesPage({
         </div>
       </section>
 
-      {/* Section 03: Services FAQ */}
+      {/* Section 02: Services FAQ */}
       <section className="mt-20 sm:mt-24 pt-14 border-t border-[#DDD5C7] dark:border-[#2E2A25] grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-4">
           <SectionHeading
-            number={t.services.faqNumber}
+            number="02"
             prefix={t.services.faqPrefix}
             italicWord={t.services.faqItalic}
           />
@@ -176,10 +137,10 @@ export function ServicesPage({
         </div>
       </section>
 
-      {/* Collaboration terms */}
-      <CollaborationTermsSection number="04" embedded />
+      {/* Section 03: Collaboration terms */}
+      <CollaborationTermsSection number="03" embedded />
 
-      {/* Project brief form */}
+      {/* Section 04: Project brief form */}
       <section
         ref={briefSectionRef}
         id="brief"
@@ -187,7 +148,7 @@ export function ServicesPage({
       >
         <div className="lg:col-span-4">
           <SectionHeading
-            number="05"
+            number="04"
             prefix={t.services.briefPrefix}
             italicWord={t.services.briefItalic}
             subtitle={t.services.briefIntro}

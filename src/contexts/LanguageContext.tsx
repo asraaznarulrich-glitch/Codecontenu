@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { SERVICES } from '../data/services';
 import { TRANSLATIONS, type Translations } from '../data/translations';
 import type { Locale, RoutePath } from '../types';
 
@@ -26,9 +27,11 @@ function readInitialLocale(): Locale {
 export function LanguageProvider({
   children,
   currentRoute,
+  serviceId,
 }: {
   children: ReactNode;
   currentRoute: RoutePath;
+  serviceId?: string;
 }) {
   const [locale, setLocaleState] = useState<Locale>(readInitialLocale);
 
@@ -49,21 +52,59 @@ export function LanguageProvider({
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    const matchedService = serviceId
+      ? SERVICES.find((s) => s.id === serviceId)
+      : undefined;
+
     const meta = t.meta[currentRoute] ?? t.meta['/'];
-    document.title = meta.title;
+    const resolvedTitle = matchedService
+      ? `${matchedService.title[locale]} — Codecontenu`
+      : meta.title;
+    const resolvedDesc = matchedService
+      ? matchedService.summary[locale]
+      : meta.description;
+    const ogTitleValue = matchedService
+      ? `${matchedService.title[locale]} — Codecontenu`
+      : (meta.ogTitle ?? meta.title);
+    const ogDescValue = matchedService
+      ? matchedService.summary[locale]
+      : (meta.ogDescription ?? meta.description);
+
+    document.title = resolvedTitle;
 
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', meta.description);
+    if (descEl) descEl.setAttribute('content', resolvedDesc);
 
     const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', meta.title);
+    if (ogTitle) ogTitle.setAttribute('content', ogTitleValue);
 
     const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', meta.description);
+    if (ogDesc) ogDesc.setAttribute('content', ogDescValue);
+
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) twitterTitle.setAttribute('content', ogTitleValue);
+
+    const twitterDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDesc) twitterDesc.setAttribute('content', ogDescValue);
+
+    const canonicalPath = matchedService
+      ? `/services/${matchedService.id}`
+      : currentRoute === '/'
+        ? '/'
+        : currentRoute;
+    const canonicalUrl = `https://codecontenu.vercel.app${canonicalPath}`;
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
+
+    const twitterUrl = document.querySelector('meta[name="twitter:url"]');
+    if (twitterUrl) twitterUrl.setAttribute('content', canonicalUrl);
 
     const ogLocale = document.querySelector('meta[property="og:locale"]');
     if (ogLocale) ogLocale.setAttribute('content', locale === 'fr' ? 'fr_FR' : 'en_US');
-  }, [locale, currentRoute, t]);
+  }, [locale, currentRoute, serviceId, t]);
 
   return (
     <LanguageContext.Provider value={{ locale, setLocale, toggleLocale, t }}>

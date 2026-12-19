@@ -3,10 +3,12 @@ import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { SERVICES } from './data/services';
 import { BooksPage } from './pages/BooksPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { PortfolioPage } from './pages/PortfolioPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { SocialsPage } from './pages/SocialsPage';
 import type { RoutePath } from './types';
@@ -20,26 +22,47 @@ const VALID_ROUTES: RoutePath[] = [
   '/contact',
 ];
 
-function resolveRoute(pathname: string): RoutePath {
+interface ResolvedRoute {
+  route: RoutePath;
+  serviceId?: string;
+}
+
+function resolveRoute(pathname: string): ResolvedRoute {
   const cleaned = pathname.replace(/\/+$/, '') || '/';
-  return VALID_ROUTES.includes(cleaned as RoutePath) ? (cleaned as RoutePath) : '/';
+  const serviceMatch = cleaned.match(/^\/services\/([^/]+)$/);
+  if (serviceMatch) {
+    const candidate = decodeURIComponent(serviceMatch[1]);
+    if (SERVICES.some((s) => s.id === candidate)) {
+      return { route: '/services', serviceId: candidate };
+    }
+    return { route: '/services' };
+  }
+  if (VALID_ROUTES.includes(cleaned as RoutePath)) {
+    return { route: cleaned as RoutePath };
+  }
+  return { route: '/' };
 }
 
 function PortfolioShell({
   route,
+  activeServiceId,
   briefServiceId,
-  viewServiceId,
   onNavigate,
+  onNavigateService,
 }: {
   route: RoutePath;
+  activeServiceId?: string;
   briefServiceId?: string;
-  viewServiceId?: string;
   onNavigate: (
     next: RoutePath,
     options?: { briefServiceId?: string; viewServiceId?: string }
   ) => void;
+  onNavigateService: (serviceId: string) => void;
 }) {
   const { t } = useLanguage();
+  const activeService = activeServiceId
+    ? SERVICES.find((s) => s.id === activeServiceId)
+    : undefined;
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F2EA] text-[#1B1917] dark:bg-[#131210] dark:text-[#F3EFE6] transition-colors duration-200">
@@ -56,12 +79,19 @@ function PortfolioShell({
         {route === '/' && <HomePage onNavigate={onNavigate} />}
         {route === '/portfolio' && <PortfolioPage />}
         {route === '/livres' && <BooksPage />}
-        {route === '/services' && (
-          <ServicesPage
-            initialBriefServiceId={briefServiceId}
-            initialViewServiceId={viewServiceId}
-          />
-        )}
+        {route === '/services' &&
+          (activeService ? (
+            <ServiceDetailPage
+              service={activeService}
+              onNavigate={onNavigate}
+              onNavigateService={onNavigateService}
+            />
+          ) : (
+            <ServicesPage
+              initialBriefServiceId={briefServiceId}
+              onViewService={onNavigateService}
+            />
+          ))}
         {route === '/reseaux' && <SocialsPage />}
         {route === '/contact' && <ContactPage />}
       </main>
@@ -72,43 +102,67 @@ function PortfolioShell({
 }
 
 export default function App() {
-  const [route, setRoute] = useState<RoutePath>(() =>
-    typeof window !== 'undefined' ? resolveRoute(window.location.pathname) : '/'
+  const initial =
+    typeof window !== 'undefined'
+      ? resolveRoute(window.location.pathname)
+      : { route: '/' as RoutePath };
+
+  const [route, setRoute] = useState<RoutePath>(initial.route);
+  const [activeServiceId, setActiveServiceId] = useState<string | undefined>(
+    initial.serviceId
   );
   const [briefServiceId, setBriefServiceId] = useState<string | undefined>(undefined);
-  const [viewServiceId, setViewServiceId] = useState<string | undefined>(undefined);
 
   useEffect(() => {
     const onPopState = () => {
-      setRoute(resolveRoute(window.location.pathname));
+      const next = resolveRoute(window.location.pathname);
+      setRoute(next.route);
+      setActiveServiceId(next.serviceId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  const handleNavigateService = (serviceId: string) => {
+    const targetPath = `/services/${serviceId}`;
+    setBriefServiceId(undefined);
+    setActiveServiceId(serviceId);
+    setRoute('/services');
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigate = (
     next: RoutePath,
     options?: { briefServiceId?: string; viewServiceId?: string }
   ) => {
+    if (options?.viewServiceId) {
+      handleNavigateService(options.viewServiceId);
+      return;
+    }
+
+    setActiveServiceId(undefined);
     setBriefServiceId(options?.briefServiceId);
-    setViewServiceId(options?.viewServiceId);
     if (window.location.pathname !== next) {
       window.history.pushState({}, '', next);
     }
     setRoute(next);
-    if (!options?.briefServiceId && !options?.viewServiceId) {
+    if (!options?.briefServiceId) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   return (
     <ThemeProvider>
-      <LanguageProvider currentRoute={route}>
+      <LanguageProvider currentRoute={route} serviceId={activeServiceId}>
         <PortfolioShell
           route={route}
+          activeServiceId={activeServiceId}
           briefServiceId={briefServiceId}
-          viewServiceId={viewServiceId}
           onNavigate={handleNavigate}
+          onNavigateService={handleNavigateService}
         />
       </LanguageProvider>
     </ThemeProvider>

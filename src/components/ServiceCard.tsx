@@ -113,14 +113,16 @@ export function ServiceCard({
           )}
 
           {onViewService && (
-            <button
-              type="button"
+            <a
+              href={`/services/${service.id}`}
               onClick={(e) => {
                 e.stopPropagation();
-                onViewService(service.id);
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+                  e.preventDefault();
+                  onViewService(service.id);
+                }
               }}
-              aria-pressed={isActive}
-              className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-2 text-[13px] font-medium rounded-sm border transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-2 text-[13px] font-medium rounded-sm border transition-colors whitespace-nowrap ${
                 isActive
                   ? 'border-[#1F4A3E] dark:border-[#7EB8A6] text-[#1F4A3E] dark:text-[#7EB8A6] bg-[#1F4A3E]/8 dark:bg-[#7EB8A6]/12'
                   : 'border-[#1B1917]/25 dark:border-[#F3EFE6]/25 text-[#1B1917] dark:text-[#F3EFE6] hover:border-[#1B1917] dark:hover:border-[#F3EFE6]'
@@ -128,7 +130,7 @@ export function ServiceCard({
             >
               <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{t.services.viewBtn}</span>
-            </button>
+            </a>
           )}
         </div>
       </div>

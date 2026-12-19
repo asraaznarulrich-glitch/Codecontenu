@@ -20,6 +20,8 @@ export interface Translations {
     {
       title: string;
       description: string;
+      ogTitle?: string;
+      ogDescription?: string;
     }
   >;
   home: {
@@ -210,7 +212,6 @@ export interface Translations {
     channelsTitle: string;
     location: string;
     storeLink: string;
-    privacyLine: string;
     copyright: string;
   };
 }
@@ -233,9 +234,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     meta: {
       '/': {
-        title: 'Codecontenu — Administrateur web & développeur IA à Paris',
+        title: 'Codecontenu | Création de sites web, applications et solutions digitales',
         description:
-          'Portfolio de Codecontenu, administrateur web et développeur IA basé à Paris. Plateformes web assistées par l’IA, guides numériques et services à prix publiés.',
+          "Codecontenu accompagne les entreprises, entrepreneurs et particuliers dans la création de sites web professionnels, boutiques en ligne, applications web et solutions digitales modernes. Donnez vie à vos projets avec l'intelligence artificielle.",
+        ogTitle: 'Codecontenu – Votre présence digitale commence ici.',
+        ogDescription:
+          'Des idées aux solutions digitales : Codecontenu conçoit des sites web et applications modernes pour développer votre activité.',
       },
       '/portfolio': {
         title: 'Portfolio — Codecontenu',
@@ -462,7 +466,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       channelsTitle: 'Réseaux',
       location: 'Paris, France',
       storeLink: 'Boutique Chariow',
-      privacyLine: 'Sans cookie · Sans publicité · Statistiques anonymes uniquement',
       copyright: '© 2026 Codecontenu. Tous droits réservés.',
     },
   },
@@ -483,9 +486,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     meta: {
       '/': {
-        title: 'Codecontenu — Web administrator & AI developer in Paris',
+        title: 'Codecontenu | Web design, apps & digital solutions',
         description:
-          'Personal portfolio of Codecontenu, web administrator and AI developer in Paris. AI-assisted web platforms, digital guides, and published pricing.',
+          'Codecontenu helps businesses, founders, and individuals build professional websites, online stores, web applications, and modern AI-powered digital solutions.',
+        ogTitle: 'Codecontenu – Your digital presence starts here.',
+        ogDescription:
+          'From ideas to digital solutions: Codecontenu builds modern websites and web apps to grow your business.',
       },
       '/portfolio': {
         title: 'Portfolio — Codecontenu',
@@ -712,7 +718,6 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       channelsTitle: 'Socials',
       location: 'Paris, France',
       storeLink: 'Chariow store',
-      privacyLine: 'No cookies · No ads · Anonymous analytics only',
       copyright: '© 2026 Codecontenu. All rights reserved.',
     },
   },
