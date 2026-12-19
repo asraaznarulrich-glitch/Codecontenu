@@ -1,67 +1,61 @@
 # Codecontenu — Portfolio éditorial
 
-Portfolio personnel de **Codecontenu**, administrateur web et développeur IA basé à Paris, France.  
-Design éditorial sobre (fond crème `#F6F2EA`, titres serif `Fraunces` avec accent italique, corps `Plus Jakarta Sans`), mode clair/sombre, bilingue FR/EN (FR par défaut), sans cookie ni publicité.
+Portfolio personnel bilingue (FR/EN) de Codecontenu : administration web, développement d'applications et intégration de solutions IA.
 
-## Arborescence principale
+## Stack
 
-```text
-/
-├── index.html                  # Métadonnées SEO, Open Graph, JSON-LD, polices Google
-├── server.ts                   # Serveur Express (/api/contact, /api/brief) + Vite
-├── vercel.json                 # Réécriture des routes pour le déploiement Vercel
-├── .env.example                # Variables d'environnement nécessaires
-├── public/
-│   ├── books/                  # Couvertures et aperçus téléchargés depuis Chariow
-│   ├── robots.txt
-│   └── sitemap.xml
-└── src/
-    ├── App.tsx                 # Routage client, lien d'évitement, thème & langue
-    ├── index.css               # Tailwind CSS v4 (@custom-variant dark) & tokens
-    ├── types/index.ts          # Types TypeScript centralisés
-    ├── contexts/
-    │   ├── LanguageContext.tsx # Sélecteur FR/EN et mise à jour des balises SEO
-    │   └── ThemeContext.tsx    # Mode clair / sombre
-    ├── data/
-    │   ├── projects.ts         # 4 projets (Orbitacle, Stuopus Dev Labs, LivingArch, Consultants)
-    │   ├── books.ts            # 2 guides Chariow (prix, formats, FAQ, liens locaux)
-    │   ├── services.ts         # 8 services (€ + FCFA), processus 4 étapes et FAQ
-    │   ├── socials.ts          # 4 réseaux + email de contact
-    │   └── translations.ts     # Dictionnaire complet FR/EN
-    ├── components/             # Composants réutilisables (Header, Footer, cartes, modale, formulaires)
-    └── pages/                  # Accueil, Portfolio, Livres, Services, Réseaux, Contact
-```
+- React 19, TypeScript, Vite 8 et Tailwind CSS 4
+- Netlify pour l'hébergement du front-end et des fonctions serverless
+- Netlify Functions pour le chat IA, le formulaire de contact et les briefs
+- Gemini API pour l'assistant IA
+- Resend pour l'envoi des formulaires par email
 
-## Personnaliser les données
+## Déploiement Netlify
 
-- **Projets** : modifiez `src/data/projects.ts`
-- **Livres Chariow** : modifiez `src/data/books.ts` et placez les visuels dans `public/books/`
-- **Services & prix** : modifiez `src/data/services.ts` et les 3 offres WhatsApp dans `src/data/commercial.ts`
-- **Réseaux & email** : modifiez `src/data/socials.ts` (ou les variables `VITE_CONTACT_EMAIL` et `VITE_WHATSAPP_NUMBER`)
-- **Traductions FR/EN** : modifiez `src/data/translations.ts`
+Le dépôt est préparé pour Netlify avec les réglages suivants :
 
-## Variables d'environnement
+- Build command : `npm run build`
+- Publish directory : `dist`
+- Functions directory : `netlify/functions`
+- Runtime Node.js : 22
 
-Copiez `.env.example` vers `.env` en local :
+### Étapes
 
-| Variable | Rôle |
-| --- | --- |
-| `VITE_CONTACT_EMAIL` | Adresse affichée sur la page Contact et dans le pied de page |
-| `VITE_WHATSAPP_NUMBER` | Numéro WhatsApp au format international sans `+` ni espaces (ex. `33612345678`) |
-| `CONTACT_EMAIL` | Adresse de destination des formulaires Contact et Brief (côté serveur) |
-| `RESEND_API_KEY` | Clé API [Resend](https://resend.com) pour l'envoi d'emails |
-| `RESEND_FROM_EMAIL` | Expéditeur vérifié dans Resend (ex. `Codecontenu <bonjour@votredomaine.fr>`) |
+1. Connecter le dépôt GitHub à Netlify et choisir la branche `main` (ou la branche de préparation après validation).
+2. Vérifier les paramètres de build ci-dessus ; Netlify les lit aussi dans `netlify.toml`.
+3. Ajouter les variables d'environnement décrites ci-dessous dans **Site configuration → Environment variables**.
+4. Déployer, puis tester les routes `/api/chat`, `/api/contact` et `/api/brief`.
+5. Connecter le domaine personnalisé et vérifier le HTTPS avant de communiquer l'adresse publique.
 
-> Si `RESEND_API_KEY` ou `CONTACT_EMAIL` n'est pas encore renseigné, les formulaires affichent automatiquement un lien `mailto:` prérempli permettant à l'utilisateur d'envoyer sa demande depuis sa messagerie.
+### Variables Netlify
 
-## Déploiement sur Vercel
+| Variable | Obligatoire | Utilité |
+| --- | --- | --- |
+| `GEMINI_API_KEY` | Oui pour le chat IA | Clé privée Gemini, utilisée uniquement côté fonction |
+| `GEMINI_MODEL` | Non | Modèle Gemini ; valeur par défaut : `gemini-helium` |
+| `SECONDARY_API_KEY` | Non | Clé du fournisseur IA de secours |
+| `SECONDARY_API_URL` | Non | Endpoint HTTPS compatible OpenAI du fournisseur secondaire |
+| `SECONDARY_API_MODEL` | Non | Modèle du fournisseur secondaire |
+| `AI_ROTATION_HOURS` | Non | Intervalle de rotation entre fournisseurs |
+| `CONTACT_EMAIL` | Oui pour recevoir les formulaires | Adresse destinataire |
+| `RESEND_API_KEY` | Oui pour l'envoi email | Clé API Resend |
+| `RESEND_FROM_EMAIL` | Oui en production | Expéditeur vérifié dans Resend |
+| `VITE_CONTACT_EMAIL` | Non | Adresse affichée sur le site |
+| `VITE_WHATSAPP_NUMBER` | Non | Numéro WhatsApp international, sans + ni espaces |
 
-1. Poussez ce dépôt sur GitHub, GitLab ou Bitbucket.
-2. Importez le projet sur [vercel.com](https://vercel.com).
-3. Commande de build : `npm run build` · Dossier de sortie : `dist`.
-4. Renseignez `VITE_CONTACT_EMAIL`, `CONTACT_EMAIL`, `RESEND_API_KEY` et `RESEND_FROM_EMAIL` dans **Settings → Environment Variables**.
-5. Remplacez `https://codecontenu.vercel.app` par votre nom de domaine définitif dans `public/sitemap.xml` et `public/robots.txt`.
-6. Si vous utilisez les routes `/api/contact` et `/api/brief` sur Vercel en hébergement statique sans serveur Node persistant, convertissez-les en Vercel Serverless Functions sous `api/contact.ts` et `api/brief.ts` (avec la même logique Resend).
+Ne jamais préfixer les clés privées par `VITE_` : toute variable `VITE_*` est intégrée au code client.
+
+### Domaines et référencement
+
+Les fichiers SEO utilisent actuellement `https://codecontenu.fr` comme domaine canonique. Avant le lancement, confirmer que ce domaine est bien celui connecté à Netlify ; sinon remplacer ce domaine dans `index.html`, `public/robots.txt` et `public/sitemap.xml`.
+
+### Fonctions serverless
+
+- `POST /api/chat` : assistant Gemini.
+- `POST /api/contact` : formulaire de contact.
+- `POST /api/brief` : demandes de devis.
+
+Les fonctions partagent la logique email et la validation côté serveur. Le limiteur de débit en mémoire reste une protection de base par instance serverless ; pour un trafic important, le remplacer par un stockage partagé (Redis/Upstash ou équivalent).
 
 ## Développement local
 
@@ -70,4 +64,4 @@ npm install
 npm run dev
 ```
 
-Le site et l'API Express démarrent sur `http://localhost:3000`.
+Le serveur Express de développement démarre le site et les routes API sur `http://localhost:3000`. Le déploiement Netlify n'utilise pas ce serveur Express : il utilise les fonctions dans `netlify/functions/`.

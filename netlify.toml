@@ -3,16 +3,29 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[build.environment]
+  NODE_VERSION = "22"
+
 [functions]
   node_bundler = "esbuild"
 
-# Redirige /api/chat vers la Netlify Function Gemini
+# API routes must be declared before the single-page-app fallback.
 [[redirects]]
   from = "/api/chat"
   to = "/.netlify/functions/chat"
   status = 200
 
-# Redirection SPA pour toutes les routes internes (Accueil, Portfolio, Livres, Services, /services/:id, Réseaux, Contact)
+[[redirects]]
+  from = "/api/contact"
+  to = "/.netlify/functions/contact"
+  status = 200
+
+[[redirects]]
+  from = "/api/brief"
+  to = "/.netlify/functions/brief"
+  status = 200
+
+# React client-side routes (portfolio, services, service details, contact, etc.)
 [[redirects]]
   from = "/*"
   to = "/index.html"
@@ -25,6 +38,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Frame-Options = "SAMEORIGIN"
 
 [[headers]]
   for = "/assets/*"
