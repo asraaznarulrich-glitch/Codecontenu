@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 
-const DEFAULT_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-2.5-flash';
+const DEFAULT_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-helium';
 const DEFAULT_SECONDARY_MODEL =
   (process.env.SECONDARY_API_MODEL || '').trim() || DEFAULT_GEMINI_MODEL;
 const MAX_QUESTION_LENGTH = 1500;
@@ -19,7 +19,8 @@ function isPlaceholder(value) {
   return (
     !value ||
     value === 'MY_GEMINI_API_KEY' ||
-    value === 'MY_SECONDARY_API_KEY'
+    value === 'MY_SECONDARY_API_KEY' ||
+    /^__[A-Z0-9_]+__$/.test(value)
   );
 }
 
@@ -119,9 +120,9 @@ const PRESET_MESSAGES = {
     offTopic:
       'Je réponds uniquement aux questions liées à Codecontenu, ses services web et IA, ses projets, ses guides et ses conditions de collaboration.',
     missingKey:
-      'Aucune clé API IA n’est encore configurée dans les variables d’environnement (GEMINI_API_KEY ou SECONDARY_API_KEY).',
+      'Aucune clé API IA valide n’est encore configurée. Sélectionnez une clé Gemini dans Settings > Secrets ou définissez GEMINI_API_KEY sur Netlify.',
     invalidKey:
-      'Merci de vérifier les clés API configurées dans les réglages Netlify.',
+      'La clé API Gemini configurée n’est pas valide. Vérifiez-la dans Settings > Secrets (ou dans les variables d’environnement Netlify).',
     rateLimited:
       'Trop de questions envoyées récemment ou quota momentanément atteint. Merci de patienter un instant.',
     modelNotFound: 'Le modèle IA configuré est introuvable.',
@@ -139,9 +140,9 @@ const PRESET_MESSAGES = {
     offTopic:
       'I only answer questions related to Codecontenu, its web and AI services, portfolio projects, digital guides, and collaboration terms.',
     missingKey:
-      'No AI API key is configured yet in your environment variables (GEMINI_API_KEY or SECONDARY_API_KEY).',
+      'No valid AI API key is configured yet. Please select a Gemini key in Settings > Secrets or set GEMINI_API_KEY in Netlify.',
     invalidKey:
-      'Please verify the API keys configured in your Netlify environment variables.',
+      'The configured Gemini API key is invalid. Please verify it in Settings > Secrets (or in your Netlify environment variables).',
     rateLimited:
       'Too many questions sent recently or quota temporarily reached. Please try again shortly.',
     modelNotFound: 'The configured AI model could not be found.',
@@ -308,8 +309,9 @@ function buildSystemInstruction(locale) {
     '- Orbitacle, Stuopus Dev Labs, LivingArch (Aetherra) et Consultants.',
     '',
     'Guides numériques publiés sur Chariow :',
-    '- TOUT SUR LE VIBE CODING : 5,47 $ (prix initial 8,41 $).',
-    '- LE GOATCODE COMPLET EN MAIN : 10,94 $ (prix initial 16,82 $).',
+    '- TOUT SUR LE VIBE CODING : 5,29 $ (prix initial 8,14 $, 3 fichiers, 42 pages).',
+    '- LE GOATCODE COMPLET EN MAIN : 10,94 $ (prix initial 16,82 $, 1 PDF, 30 pages).',
+    '- ÉPARGNER MÊME AVEC UN PETIT SALAIRE : 24,39 $ (3 fichiers, 152 pages).',
     '- Disponibles depuis la page Livres ou la boutique Chariow.',
     '',
     'Conditions de collaboration :',
@@ -375,8 +377,18 @@ function mapProviderError(err, locale) {
   const status = getHttpStatus(err);
   const message = err instanceof Error ? err.message : String(err);
 
-  if (status === 403 || /PERMISSION_DENIED|API_KEY_INVALID|invalid_api_key/i.test(message)) {
-    return { status: 403, code: 'API_KEY_INVALID', error: presets.invalidKey };
+  if (
+    status === 401 ||
+    status === 403 ||
+    /PERMISSION_DENIED|UNAUTHENTICATED|ACCESS_TOKEN_TYPE_UNSUPPORTED|API_KEY_INVALID|API key not valid|invalid_api_key/i.test(
+      message
+    )
+  ) {
+    return {
+      status: status === 401 ? 401 : 403,
+      code: 'API_KEY_INVALID',
+      error: presets.invalidKey,
+    };
   }
   if (status === 429 || /RESOURCE_EXHAUSTED|rate_limit/i.test(message)) {
     return { status: 429, code: 'RATE_LIMITED', error: presets.rateLimited };
@@ -390,26 +402,19 @@ function mapProviderError(err, locale) {
 
 async function callGeminiProvider({ apiKey, model, prompt, history, systemInstruction, locale }) {
   const ai = getGeminiClientForKey(apiKey);
-  const contents = [
-    ...history.map((item) => ({
-      role: item.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: item.text }],
-    })),
-    { role: 'user', parts: [{ text: prompt }] },
-  ];
+  const input = buildInputTurns(prompt, history);
 
   let lastError;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
     try {
-      const response = await ai.models.generateContent({
+      const interaction = await ai.interactions.create({
         model,
-        contents,
-        config: {
-          systemInstruction,
-        },
+        input,
+        system_instruction: systemInstruction,
+        store: false,
       });
 
-      const answer = response.text?.trim();
+      const answer = interaction.output_text?.trim();
       if (!answer) {
         return {
           ok: false,

@@ -165,7 +165,7 @@ export function ChatAssistant() {
         aria-expanded={isOpen}
         aria-controls="codecontenu-ai-panel"
         aria-label={isOpen ? copy.close : copy.button}
-        className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 inline-flex items-center gap-2.5 rounded-full border border-[#C6A66B]/50 bg-[#1F4A3E] px-4 py-3 text-[#F6F2EA] shadow-[0_12px_35px_rgba(19,35,29,0.24)] transition-all duration-200 hover:-translate-y-1 hover:bg-[#17382F] focus-visible:outline-offset-4 dark:border-[#7EB8A6]/40 dark:bg-[#7EB8A6] dark:text-[#131210] dark:hover:bg-[#91C8B7]"
+        className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 inline-flex items-center gap-2.5 rounded-full border border-[#C6A66B]/50 bg-[#1F4A3E] px-4 py-3 text-[#F6F2EA] shadow-[0_12px_35px_rgba(19,35,29,0.24)] transition-colors hover:bg-[#17382F] focus-visible:outline-offset-4 dark:border-[#7EB8A6]/40 dark:bg-[#7EB8A6] dark:text-[#131210] dark:hover:bg-[#91C8B7] cursor-pointer"
       >
         <span className="relative grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-white/10">
           <AssistantMark small />
