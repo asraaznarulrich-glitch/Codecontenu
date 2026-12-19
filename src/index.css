@@ -188,3 +188,35 @@
     transform: none !important;
   }
 }
+
+
+/* Stable editorial experience: remove decorative movement and layout shifts. */
+html {
+  scroll-behavior: auto;
+}
+
+.reveal-block,
+.reveal-block.is-visible {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  will-change: auto;
+}
+
+.page-enter,
+.drawer-enter,
+.modal-enter {
+  animation: none !important;
+}
+
+.editorial-lift:hover,
+.btn-press:active,
+*:hover,
+*:active {
+  transform: none !important;
+}
+
+img,
+svg {
+  animation: none;
+}
