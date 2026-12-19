@@ -122,30 +122,26 @@ function isProviderConfigured(provider) {
  * sauf après 2 échecs consécutifs où elle prend immédiatement le relais.
  */
 function resolveActiveProvider() {
-  const slot = getCurrentSlotInfo();
   const geminiReady = isProviderConfigured('gemini');
   const secondaryReady = isProviderConfigured('secondary');
 
-  let activeProvider = rotationState.failedOver
-    ? slot.backupProvider
-    : slot.scheduledProvider;
-  let singleProviderFallback = false;
-
-  if (!isProviderConfigured(activeProvider)) {
-    const other = getOtherProvider(activeProvider);
-    if (isProviderConfigured(other)) {
-      activeProvider = other;
-      singleProviderFallback = true;
-    }
-  }
+  // Gemini remains the permanent primary provider. The second API is only a fallback.
+  const activeProvider = geminiReady
+    ? 'gemini'
+    : secondaryReady
+      ? 'secondary'
+      : 'gemini';
+  const backupProvider = activeProvider === 'gemini' ? 'secondary' : 'gemini';
 
   return {
-    ...slot,
     activeProvider,
-    pausedProvider: getOtherProvider(activeProvider),
-    failoverActive: rotationState.failedOver,
-    consecutiveFailures: rotationState.consecutiveFailures,
-    singleProviderFallback,
+    backupProvider,
+    scheduledProvider: activeProvider,
+    nextRotationAt: null,
+    pausedProvider: backupProvider,
+    failoverActive: false,
+    consecutiveFailures: 0,
+    singleProviderFallback: !geminiReady && secondaryReady,
     anyConfigured: geminiReady || secondaryReady,
     geminiReady,
     secondaryReady,
@@ -584,13 +580,9 @@ function buildStatusPayload(locale) {
         ? DEFAULT_GEMINI_MODEL
         : DEFAULT_SECONDARY_MODEL,
     activeProvider: status.activeProvider,
-    scheduledProvider: status.scheduledProvider,
-    pausedProvider: status.pausedProvider,
-    failoverActive: status.failoverActive,
-    consecutiveFailures: status.consecutiveFailures,
-    failoverThreshold: FAILOVER_THRESHOLD,
-    rotationIntervalHours: ROTATION_HOURS,
-    nextRotationAt: status.nextRotationAt,
+    activeProvider: status.activeProvider,
+    backupProvider: status.backupProvider,
+    failoverActive: false,
     providers: {
       gemini: {
         configured: status.geminiReady,
@@ -612,8 +604,8 @@ function buildStatusPayload(locale) {
 
 /**
  * Netlify Function : /.netlify/functions/chat (redirigée depuis /api/chat)
- * - GET  : état de la rotation 3h entre les 2 API + messages et questions prédéfinis (FR/EN).
- * - POST : interroge UNIQUEMENT l'API active ; bascule vers l'autre API après 2 échecs consécutifs.
+ * - GET  : état des deux fournisseurs et questions prédéfinies (FR/EN).
+ * - POST : Gemini est prioritaire ; l'API secondaire est appelée immédiatement si Gemini échoue.
  */
 export default async function handler(request) {
   const url = new URL(request.url);
@@ -671,49 +663,51 @@ export default async function handler(request) {
     locale,
   };
 
-  // Appel strictement exclusif de l'API active
+  // Primary provider first (Gemini by default).
   const primaryAttempt = await callProvider(routing.activeProvider, callParams);
   if (primaryAttempt.ok) {
-    recordProviderSuccess(routing.activeProvider, routing.scheduledProvider);
     return jsonResponse({
       answer: primaryAttempt.answer,
       model: primaryAttempt.model,
       provider: routing.activeProvider,
-      failoverUsed: routing.failoverActive,
-      nextRotationAt: routing.nextRotationAt,
+      failoverUsed: false,
     });
   }
 
-  // Si l'API planifiée échoue : compteur d'échecs consécutifs
-  if (
-    routing.activeProvider === routing.scheduledProvider &&
-    !routing.failoverActive
-  ) {
-    const shouldFailoverNow = recordScheduledFailure();
-    const backup = routing.backupProvider;
+  console.warn(
+    '[netlify-chat-primary-failed]',
+    routing.activeProvider,
+    primaryAttempt.code || 'UNKNOWN'
+  );
 
-    // Dès le 2e échec consécutif, l'autre API prend le relais immédiatement
-    if (shouldFailoverNow && isProviderConfigured(backup)) {
-      const backupAttempt = await callProvider(backup, callParams);
-      if (backupAttempt.ok) {
-        return jsonResponse({
-          answer: backupAttempt.answer,
-          model: backupAttempt.model,
-          provider: backup,
-          failoverUsed: true,
-          nextRotationAt: routing.nextRotationAt,
-        });
-      }
-      return jsonResponse(
-        {
-          code: backupAttempt.code,
-          error: backupAttempt.error,
-          provider: backup,
-          failoverUsed: true,
-        },
-        backupAttempt.status
-      );
+  // Try the configured backup immediately; do not wait for a failure counter or time slot.
+  if (isProviderConfigured(routing.backupProvider)) {
+    const backupAttempt = await callProvider(routing.backupProvider, callParams);
+    if (backupAttempt.ok) {
+      return jsonResponse({
+        answer: backupAttempt.answer,
+        model: backupAttempt.model,
+        provider: routing.backupProvider,
+        failoverUsed: true,
+      });
     }
+
+    console.error(
+      '[netlify-chat-backup-failed]',
+      routing.backupProvider,
+      backupAttempt.code || 'UNKNOWN'
+    );
+
+    return jsonResponse(
+      {
+        code: backupAttempt.code,
+        error: backupAttempt.error,
+        provider: routing.backupProvider,
+        failoverUsed: true,
+        primaryCode: primaryAttempt.code,
+      },
+      backupAttempt.status
+    );
   }
 
   return jsonResponse(
@@ -721,8 +715,7 @@ export default async function handler(request) {
       code: primaryAttempt.code,
       error: primaryAttempt.error,
       provider: routing.activeProvider,
-      consecutiveFailures: rotationState.consecutiveFailures,
-      failoverThreshold: FAILOVER_THRESHOLD,
+      failoverUsed: false,
     },
     primaryAttempt.status
   );
