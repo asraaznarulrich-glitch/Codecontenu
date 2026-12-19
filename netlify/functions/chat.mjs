@@ -390,19 +390,26 @@ function mapProviderError(err, locale) {
 
 async function callGeminiProvider({ apiKey, model, prompt, history, systemInstruction, locale }) {
   const ai = getGeminiClientForKey(apiKey);
-  const input = buildInputTurns(prompt, history);
+  const contents = [
+    ...history.map((item) => ({
+      role: item.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: item.text }],
+    })),
+    { role: 'user', parts: [{ text: prompt }] },
+  ];
 
   let lastError;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt += 1) {
     try {
-      const interaction = await ai.interactions.create({
+      const response = await ai.models.generateContent({
         model,
-        input,
-        system_instruction: systemInstruction,
-        store: false,
+        contents,
+        config: {
+          systemInstruction,
+        },
       });
 
-      const answer = interaction.output_text?.trim();
+      const answer = response.text?.trim();
       if (!answer) {
         return {
           ok: false,
