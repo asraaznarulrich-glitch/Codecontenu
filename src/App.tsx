@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BackToTopButton } from './components/BackToTopButton';
+import { ChatAssistant } from './components/ChatAssistant';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
@@ -101,6 +102,7 @@ function PortfolioShell({
 
       <Footer onNavigate={onNavigate} />
       <BackToTopButton />
+      <ChatAssistant />
     </div>
   );
 }
