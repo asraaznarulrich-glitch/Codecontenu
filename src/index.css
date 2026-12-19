@@ -220,3 +220,13 @@ img,
 svg {
   animation: none;
 }
+
+
+/* Final motion lock: keep the portfolio calm and visually stable. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
