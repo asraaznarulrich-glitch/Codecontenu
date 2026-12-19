@@ -1,7 +1,7 @@
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 
-const DEFAULT_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-helium';
+const DEFAULT_GEMINI_MODEL = (process.env.GEMINI_MODEL || '').trim() || 'gemini-2.5-flash';
 const DEFAULT_SECONDARY_MODEL =
   (process.env.SECONDARY_API_MODEL || '').trim() || DEFAULT_GEMINI_MODEL;
 const MAX_QUESTION_LENGTH = 1500;
@@ -399,9 +399,6 @@ async function callGeminiProvider({ apiKey, model, prompt, history, systemInstru
         model,
         input,
         system_instruction: systemInstruction,
-        generation_config: {
-          thinking_level: 'low',
-        },
         store: false,
       });
 
