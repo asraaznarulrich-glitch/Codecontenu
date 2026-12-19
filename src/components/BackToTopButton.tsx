@@ -18,9 +18,9 @@ export function BackToTopButton() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={() => window.scrollTo({ top: 0, behavior: 'auto' })}
       aria-label={locale === 'fr' ? 'Revenir en haut de la page' : 'Back to top'}
-      className="btn-press drawer-enter fixed bottom-5 right-5 z-30 h-11 w-11 inline-flex items-center justify-center rounded-sm bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] text-[#1B1917] dark:text-[#F3EFE6] hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] shadow-sm cursor-pointer"
+      className="fixed bottom-5 right-5 z-30 h-11 w-11 inline-flex items-center justify-center rounded-sm bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] text-[#1B1917] dark:text-[#F3EFE6] hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] shadow-sm cursor-pointer transition-colors"
     >
       <ArrowUp className="w-4 h-4" aria-hidden="true" />
     </button>

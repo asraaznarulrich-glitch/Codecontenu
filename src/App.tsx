@@ -78,7 +78,7 @@ function PortfolioShell({
       <Header currentRoute={route} onNavigate={onNavigate} />
 
       <main id="main-content" className="flex-1 pt-16">
-        <div key={`${route}-${activeServiceId ?? ''}`} className="page-enter">
+        <div>
           {route === '/' && <HomePage onNavigate={onNavigate} />}
           {route === '/portfolio' && <PortfolioPage />}
           {route === '/livres' && <BooksPage />}

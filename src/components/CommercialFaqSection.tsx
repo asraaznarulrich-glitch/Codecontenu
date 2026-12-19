@@ -38,7 +38,7 @@ export function CommercialFaqSection({ number = '06' }: { number?: string }) {
                 >
                   <span>{item.question[locale]}</span>
                   <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-[#5A544B] dark:text-[#B3AB9C] transition-transform duration-200 ${
+                    className={`w-4 h-4 shrink-0 text-[#5A544B] dark:text-[#B3AB9C] ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"

@@ -48,10 +48,10 @@ export function CommercialOffersSection({
           <button
             type="button"
             onClick={onSeeAll}
-            className="group/all inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1F4A3E] dark:text-[#7EB8A6] editorial-underline shrink-0 cursor-pointer self-start sm:self-end whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1F4A3E] dark:text-[#7EB8A6] editorial-underline shrink-0 cursor-pointer self-start sm:self-end whitespace-nowrap"
           >
             <span>{t.home.sections.viewAllServices}</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/all:translate-x-0.5" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         )}
       </div>
@@ -62,7 +62,7 @@ export function CommercialOffersSection({
           return (
             <article
               key={offer.id}
-              className={`group editorial-lift flex flex-col h-full rounded-sm overflow-hidden border ${
+              className={`flex flex-col h-full rounded-sm overflow-hidden border transition-colors ${
                 offer.recommended
                   ? 'bg-[#FAF8F4] dark:bg-[#1C1A17] border-[#1F4A3E] dark:border-[#7EB8A6]'
                   : 'bg-[#FAF8F4] dark:bg-[#1C1A17] border-[#DDD5C7] dark:border-[#2E2A25] hover:border-[#1B1917]/35 dark:hover:border-[#F3EFE6]/30'
@@ -74,7 +74,6 @@ export function CommercialOffersSection({
                   alt={offer.imageAlt[locale]}
                   fallbackTitle={offer.title[locale]}
                   containerClassName="w-full h-full"
-                  className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
               </div>
 
@@ -126,13 +125,13 @@ export function CommercialOffersSection({
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group/order btn-press w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-[14px] font-medium rounded-sm transition-colors whitespace-nowrap ${
+                  className={`w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-[14px] font-medium rounded-sm transition-colors whitespace-nowrap ${
                     offer.recommended
                       ? 'bg-[#1F4A3E] dark:bg-[#7EB8A6] text-[#F6F2EA] dark:text-[#131210] hover:bg-[#17382F] dark:hover:bg-[#91C8B7]'
                       : 'border border-[#1B1917]/30 dark:border-[#F3EFE6]/30 text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#1F4A3E] hover:border-[#1F4A3E] hover:text-[#F6F2EA] dark:hover:bg-[#7EB8A6] dark:hover:border-[#7EB8A6] dark:hover:text-[#131210]'
                   }`}
                 >
-                  <MessageCircle className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover/order:scale-110" aria-hidden="true" />
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{isFr ? 'Commander ce service' : 'Order this service'}</span>
                 </a>
 
@@ -153,9 +152,9 @@ export function CommercialOffersSection({
                           onViewService(targetServiceId);
                         }
                       }}
-                      className="group/view btn-press w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 text-[13px] font-medium text-[#5A544B] dark:text-[#B3AB9C] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] transition-colors whitespace-nowrap"
+                      className="w-full inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 text-[13px] font-medium text-[#5A544B] dark:text-[#B3AB9C] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] transition-colors whitespace-nowrap"
                     >
-                      <Eye className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover/view:scale-110" aria-hidden="true" />
+                      <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{t.services.viewBtn}</span>
                     </a>
                   );

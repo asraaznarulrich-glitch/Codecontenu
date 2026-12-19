@@ -54,16 +54,16 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/portfolio')}
-                className="group/cta btn-press inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>{t.home.ctaPortfolio}</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigate('/services')}
-                className="btn-press inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 text-[14px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1B1917] dark:hover:border-[#F3EFE6] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center min-h-[46px] px-6 py-2.5 text-[14px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1B1917] dark:hover:border-[#F3EFE6] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
               >
                 {t.home.ctaServices}
               </button>
@@ -71,14 +71,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="group h-full min-h-[280px] sm:min-h-[360px] aspect-[4/3] lg:aspect-auto rounded-sm overflow-hidden border border-[#DDD5C7] dark:border-[#2E2A25]">
+            <div className="h-full min-h-[280px] sm:min-h-[360px] aspect-[4/3] lg:aspect-auto rounded-sm overflow-hidden border border-[#DDD5C7] dark:border-[#2E2A25]">
               <SafeImage
                 src={HERO_IMAGE}
                 alt={t.home.heroImageAlt}
                 fallbackTitle="Codecontenu"
                 loading="eager"
                 containerClassName="w-full h-full"
-                className="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
             </div>
           </div>
@@ -152,10 +151,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <button
               type="button"
               onClick={() => onNavigate('/portfolio')}
-              className="group/link inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1F4A3E] dark:text-[#7EB8A6] editorial-underline shrink-0 cursor-pointer self-start sm:self-end"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1F4A3E] dark:text-[#7EB8A6] editorial-underline shrink-0 cursor-pointer self-start sm:self-end"
             >
               <span>{t.home.sections.viewAllProjects}</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
 
@@ -186,14 +185,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('/livres')}
-                className="group/link inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1F4A3E] dark:text-[#7EB8A6] editorial-underline shrink-0 cursor-pointer self-start sm:self-end"
+                className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#1F4A3E] dark:text-[#7EB8A6] editorial-underline shrink-0 cursor-pointer self-start sm:self-end"
               >
                 <span>{t.home.sections.viewAllBooks}</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/link:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {BOOKS.map((book) => (
                 <BookCard key={book.id} book={book} previewOnly />
               ))}
@@ -242,19 +241,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 href={generalWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/wa btn-press inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 text-[14px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] rounded-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 text-[14px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] rounded-sm transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-4 h-4 transition-transform duration-200 group-hover/wa:scale-110" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp</span>
               </a>
 
               <button
                 type="button"
                 onClick={() => onNavigate('/contact')}
-                className="group/cta btn-press inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>{t.home.sections.contactCta}</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>

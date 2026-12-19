@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, Moon, Sun, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -22,41 +22,9 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   const { locale, toggleLocale, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [currentRoute]);
-
-  useEffect(() => {
-    let rafId = 0;
-
-    const updateScroll = () => {
-      const y = window.scrollY || 0;
-      setScrolled(y > 12);
-
-      const doc = document.documentElement;
-      const scrollable = Math.max(doc.scrollHeight - window.innerHeight, 0);
-      const ratio = scrollable > 0 ? Math.min(Math.max(y / scrollable, 0), 1) : 0;
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${ratio})`;
-      }
-    };
-
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(updateScroll);
-    };
-
-    updateScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
   }, [currentRoute]);
 
   useEffect(() => {
@@ -84,13 +52,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
 
   return (
     <>
-      <header
-        className={`fixed top-0 inset-x-0 z-40 h-16 bg-[#F6F2EA] dark:bg-[#131210] border-b transition-[border-color,box-shadow,background-color] duration-200 ${
-          scrolled
-            ? 'border-[#CFC6B5] dark:border-[#3A352E] shadow-[0_1px_12px_rgba(27,25,23,0.06)] dark:shadow-[0_1px_14px_rgba(0,0,0,0.35)]'
-            : 'border-[#DDD5C7] dark:border-[#2E2A25]'
-        }`}
-      >
+      <header className="fixed top-0 inset-x-0 z-40 h-16 bg-[#F6F2EA] dark:bg-[#131210] border-b border-[#DDD5C7] dark:border-[#2E2A25]">
         <div className="max-w-[1200px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-6 lg:gap-8">
           {/* Zone 1: Single stable wordmark */}
           <a
@@ -102,7 +64,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
             Code<em className="italic text-[#1F4A3E] dark:text-[#7EB8A6]">contenu</em>
           </a>
 
-          {/* Zone 2: Constant-weight single-line nav links (zero width shift on active change) */}
+          {/* Zone 2: Constant-weight single-line nav links */}
           <nav
             aria-label="Navigation principale"
             className="hidden md:flex items-center justify-center gap-5 lg:gap-7"
@@ -133,7 +95,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               type="button"
               onClick={toggleLocale}
               aria-label={`${t.nav.switchLangLabel} (${locale === 'fr' ? 'English' : 'Français'})`}
-              className="btn-press h-10 w-[72px] inline-flex items-center justify-center text-[12.5px] font-medium tabular-nums text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#EFE9DE] dark:hover:bg-[#25221E] rounded-sm whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-10 w-[72px] inline-flex items-center justify-center text-[12.5px] font-medium tabular-nums text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#EFE9DE] dark:hover:bg-[#25221E] rounded-sm whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               {locale === 'fr' ? 'FR / EN' : 'EN / FR'}
             </button>
@@ -142,12 +104,12 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               type="button"
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
-              className="btn-press h-10 w-10 inline-flex items-center justify-center text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#EFE9DE] dark:hover:bg-[#25221E] rounded-sm shrink-0 cursor-pointer"
+              className="h-10 w-10 inline-flex items-center justify-center text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#EFE9DE] dark:hover:bg-[#25221E] rounded-sm shrink-0 cursor-pointer transition-colors"
             >
               {theme === 'dark' ? (
-                <Sun className="w-[17px] h-[17px] transition-transform duration-200 hover:rotate-12" />
+                <Sun className="w-[17px] h-[17px]" />
               ) : (
-                <Moon className="w-[17px] h-[17px] transition-transform duration-200 hover:-rotate-12" />
+                <Moon className="w-[17px] h-[17px]" />
               )}
             </button>
 
@@ -157,23 +119,11 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav"
               aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-              className="btn-press md:hidden h-11 w-11 inline-flex items-center justify-center text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#EFE9DE] dark:hover:bg-[#25221E] rounded-sm shrink-0 cursor-pointer"
+              className="md:hidden h-11 w-11 inline-flex items-center justify-center text-[#1B1917] dark:text-[#F3EFE6] hover:bg-[#EFE9DE] dark:hover:bg-[#25221E] rounded-sm shrink-0 cursor-pointer transition-colors"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-        </div>
-
-        {/* Subtle reading progress hairline */}
-        <div
-          aria-hidden="true"
-          className="absolute bottom-[-1px] left-0 right-0 h-[1.5px] pointer-events-none overflow-hidden"
-        >
-          <div
-            ref={progressRef}
-            className="h-full w-full bg-[#1F4A3E] dark:bg-[#7EB8A6] origin-left"
-            style={{ transform: 'scaleX(0)' }}
-          />
         </div>
       </header>
 
@@ -183,12 +133,12 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           <div
             aria-hidden="true"
             onClick={() => setMobileOpen(false)}
-            className="absolute inset-0 bg-[#131210]/45 backdrop-blur-[1px]"
+            className="absolute inset-0 bg-[#131210]/45"
           />
           <nav
             id="mobile-nav"
             aria-label="Navigation mobile"
-            className="drawer-enter relative bg-[#F6F2EA] dark:bg-[#131210] border-b border-[#DDD5C7] dark:border-[#2E2A25] px-5 py-4 shadow-lg"
+            className="relative bg-[#F6F2EA] dark:bg-[#131210] border-b border-[#DDD5C7] dark:border-[#2E2A25] px-5 py-4 shadow-lg"
           >
             <ul className="flex flex-col divide-y divide-[#DDD5C7]/70 dark:divide-[#2E2A25]">
               {NAV_ITEMS.map(({ route, key }) => {

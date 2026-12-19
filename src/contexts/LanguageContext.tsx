@@ -92,7 +92,7 @@ export function LanguageProvider({
       : currentRoute === '/'
         ? '/'
         : currentRoute;
-    const canonicalUrl = `https://codecontenu.vercel.app${canonicalPath}`;
+    const canonicalUrl = `https://codecontenu1.netlify.app${canonicalPath}`;
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
 

@@ -59,7 +59,7 @@ export interface BookItem {
     src: string;
     alt: LocalizedText;
   }[];
-  originalPriceUsd: string;
+  originalPriceUsd?: string;
   promoPriceUsd: string;
   format: LocalizedText;
   pageCount: number;

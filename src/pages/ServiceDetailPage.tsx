@@ -70,9 +70,9 @@ export function ServiceDetailPage({
         <button
           type="button"
           onClick={() => onNavigate('/services')}
-          className="group/back inline-flex items-center gap-2 text-[13.5px] font-medium text-[#5A544B] dark:text-[#B3AB9C] hover:text-[#1B1917] dark:hover:text-[#F3EFE6] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-[13.5px] font-medium text-[#5A544B] dark:text-[#B3AB9C] hover:text-[#1B1917] dark:hover:text-[#F3EFE6] transition-colors cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 transition-transform duration-200 group-hover/back:-translate-x-0.5" aria-hidden="true" />
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>{isFr ? 'Retour aux services' : 'Back to services'}</span>
         </button>
 
@@ -117,19 +117,19 @@ export function ServiceDetailPage({
             <button
               type="button"
               onClick={() => onNavigate('/services', { briefServiceId: service.id })}
-              className="group/brief btn-press w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13.5px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13.5px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>{t.services.sendBriefBtn}</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/brief:translate-x-0.5" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/wa btn-press w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13.5px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] rounded-sm transition-colors whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 text-[13.5px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] hover:text-[#1F4A3E] dark:hover:text-[#7EB8A6] rounded-sm transition-colors whitespace-nowrap"
             >
-              <MessageCircle className="w-4 h-4 transition-transform duration-200 group-hover/wa:scale-110" aria-hidden="true" />
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>{isFr ? 'Discuter sur WhatsApp' : 'Chat on WhatsApp'}</span>
             </a>
           </div>
@@ -227,7 +227,7 @@ export function ServiceDetailPage({
         <div className="bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] rounded-sm overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#DDD5C7] dark:border-[#2E2A25]">
-              <div key={`${service.id}-copy-${stepIndex}`} className="page-enter space-y-5">
+              <div className="space-y-5">
                 <p className="font-mono text-[12px] tabular-nums text-[#1F4A3E] dark:text-[#7EB8A6]">
                   {t.services.stepLabel} {currentStep.number} / 0{service.steps.length}
                 </p>
@@ -264,7 +264,7 @@ export function ServiceDetailPage({
                   onClick={() => setStepIndex((prev) => Math.max(0, prev - 1))}
                   disabled={stepIndex === 0}
                   aria-label={t.services.prevStep}
-                  className="btn-press inline-flex items-center gap-1.5 min-h-[38px] px-3 text-[13px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#DDD5C7] dark:border-[#2E2A25] rounded-sm hover:border-[#1B1917] dark:hover:border-[#F3EFE6] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 text-[13px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#DDD5C7] dark:border-[#2E2A25] rounded-sm hover:border-[#1B1917] dark:hover:border-[#F3EFE6] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{stepIndex > 0 ? service.steps[stepIndex - 1].number : '01'}</span>
@@ -281,7 +281,7 @@ export function ServiceDetailPage({
                   }
                   disabled={stepIndex === service.steps.length - 1}
                   aria-label={t.services.nextStep}
-                  className="btn-press inline-flex items-center gap-1.5 min-h-[38px] px-3 text-[13px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#DDD5C7] dark:border-[#2E2A25] rounded-sm hover:border-[#1B1917] dark:hover:border-[#F3EFE6] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 min-h-[38px] px-3 text-[13px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#DDD5C7] dark:border-[#2E2A25] rounded-sm hover:border-[#1B1917] dark:hover:border-[#F3EFE6] disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <span>
                     {stepIndex < service.steps.length - 1
@@ -294,7 +294,7 @@ export function ServiceDetailPage({
             </div>
 
             <div className="lg:col-span-7 p-5 sm:p-8 bg-[#EFE9DE]/60 dark:bg-[#131210]/70 flex items-center justify-center">
-              <div key={`${service.id}-screen-${stepIndex}`} className="page-enter w-full aspect-[16/10]">
+              <div className="w-full aspect-[16/10]">
                 <ServiceStepScreen
                   step={currentStep}
                   serviceTitle={service.title[locale]}
@@ -314,7 +314,7 @@ export function ServiceDetailPage({
                 type="button"
                 onClick={() => setStepIndex(idx)}
                 aria-pressed={isSelected}
-                className={`btn-press text-left rounded-sm p-2 border transition-[border-color,background-color,transform] duration-200 cursor-pointer ${
+                className={`text-left rounded-sm p-2 border transition-colors cursor-pointer ${
                   isSelected
                     ? 'border-[#1F4A3E] dark:border-[#7EB8A6] bg-[#FAF8F4] dark:bg-[#1C1A17]'
                     : 'border-[#DDD5C7] dark:border-[#2E2A25] bg-[#FAF8F4]/70 dark:bg-[#1C1A17]/60 hover:border-[#1B1917]/40 dark:hover:border-[#F3EFE6]/40'
@@ -450,7 +450,7 @@ export function ServiceDetailPage({
                     <article
                       key={rel.id}
                       onClick={() => onNavigateService(rel.id)}
-                      className="group/rel editorial-lift flex flex-col bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] rounded-sm p-5 cursor-pointer"
+                      className="flex flex-col bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] rounded-sm p-5 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center justify-between text-[11.5px] text-[#5A544B] dark:text-[#B3AB9C] mb-2">
                         <span className="font-mono tabular-nums">{rel.number}</span>
@@ -500,19 +500,19 @@ export function ServiceDetailPage({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/wa btn-press inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 text-[14px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] rounded-sm transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 text-[14px] font-medium text-[#1B1917] dark:text-[#F3EFE6] border border-[#1B1917]/25 dark:border-[#F3EFE6]/25 hover:border-[#1F4A3E] dark:hover:border-[#7EB8A6] rounded-sm transition-colors whitespace-nowrap"
           >
-            <MessageCircle className="w-4 h-4 transition-transform duration-200 group-hover/wa:scale-110" aria-hidden="true" />
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
             <span>WhatsApp</span>
           </a>
 
           <button
             type="button"
             onClick={() => onNavigate('/services', { briefServiceId: service.id })}
-            className="group/brief btn-press inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>{t.services.sendBriefBtn}</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/brief:translate-x-0.5" aria-hidden="true" />
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </section>

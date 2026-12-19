@@ -51,7 +51,7 @@ export function PortfolioPage() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(btn.key)}
-                className={`btn-press min-h-[38px] px-3.5 py-1.5 text-[13px] font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
+                className={`min-h-[38px] px-3.5 py-1.5 text-[13px] font-medium rounded-sm transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-[#FAF8F4] dark:bg-[#2E2A25] text-[#1B1917] dark:text-[#F3EFE6]'
                     : 'text-[#5A544B] dark:text-[#B3AB9C] hover:text-[#1B1917] dark:hover:text-[#F3EFE6]'
@@ -71,7 +71,7 @@ export function PortfolioPage() {
       ) : (
         <div
           key={filter}
-          className="page-enter mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
+          className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"
         >
           {visibleProjects.map((project) => (
             <ProjectCard

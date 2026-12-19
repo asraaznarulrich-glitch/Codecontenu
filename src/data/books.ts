@@ -7,15 +7,19 @@ export const BOOKS: BookItem[] = [
     id: 'tout-sur-le-vibe-coding',
     number: '01',
     title: 'TOUT SUR LE VIBE CODING',
+    tagline: {
+      fr: 'Créez des sites web, des applications et des projets numériques avec l’IA, même sans être développeur expérimenté',
+      en: 'Build websites, apps, and digital projects with AI, even without being an experienced developer',
+    },
     url: 'https://codecontenu.mychariow.store/prd_lwqcravo',
-    coverImage: '/books/vibe-coding-cover.jpg',
+    coverImage: '/books/vibe-coding-cover.png',
     coverAlt: {
       fr: 'Couverture du guide numérique Tout sur le Vibe Coding',
       en: 'Cover of the digital guide Tout sur le Vibe Coding',
     },
     gallery: [
       {
-        src: '/books/vibe-coding-cover.jpg',
+        src: '/books/vibe-coding-cover.png',
         alt: {
           fr: 'Couverture principale de Tout sur le Vibe Coding',
           en: 'Primary cover of Tout sur le Vibe Coding',
@@ -29,8 +33,8 @@ export const BOOKS: BookItem[] = [
         },
       },
     ],
-    originalPriceUsd: '8,41 $',
-    promoPriceUsd: '5,47 $',
+    originalPriceUsd: '8,14 $',
+    promoPriceUsd: '5,29 $',
     format: {
       fr: 'Ressource numérique téléchargeable · 3 fichiers (42 pages)',
       en: 'Downloadable digital resource · 3 files (42 pages)',
@@ -39,8 +43,8 @@ export const BOOKS: BookItem[] = [
     fileCount: 3,
     freePreview: true,
     description: {
-      fr: 'Une ressource numérique consacrée au vibe coding dans le domaine de la technologie. Elle s’adresse aux personnes qui souhaitent mieux comprendre ce sujet et explorer son application concrète.',
-      en: 'A digital resource dedicated to vibe coding in technology. Designed for readers who want to clearly understand the discipline and explore its practical applications.',
+      fr: 'Un pack de trois ressources complémentaires pour découvrir, comprendre et explorer la création de sites web, d’applications et de projets numériques grâce à l’intelligence artificielle, sans prérequis avancé en programmation.',
+      en: 'A pack of three complementary resources to discover, understand, and explore building websites, apps, and digital projects with artificial intelligence, with no advanced coding background required.',
     },
     files: [
       {
@@ -59,6 +63,50 @@ export const BOOKS: BookItem[] = [
         pages: 20,
       },
     ],
+    learnings: {
+      fr: [
+        'Les fondamentaux du Vibe Coding et son fonctionnement',
+        'Dialoguer avec l’IA pour transformer des instructions en code',
+        'Commencer à créer sans maîtriser les langages de programmation',
+        'Concevoir des sites web, applications et solutions numériques avec l’IA',
+        'Explorer les opportunités pour apprendre, entreprendre et lancer ses projets',
+      ],
+      en: [
+        'The fundamentals of Vibe Coding and how it works',
+        'Prompting AI to turn clear instructions into working code',
+        'Getting started without mastering programming languages',
+        'Designing websites, apps, and digital solutions with AI tools',
+        'Exploring new ways to learn, build, and launch projects',
+      ],
+    },
+    included: {
+      fr: [
+        'Le Code (15 pages)',
+        'Code 2 (7 pages)',
+        'Vibe Coding pour les non-codeurs (20 pages)',
+        '42 pages au total en téléchargement immédiat',
+      ],
+      en: [
+        'Le Code (15 pages)',
+        'Code 2 (7 pages)',
+        'Vibe Coding for Non-Coders (20 pages)',
+        '42 total pages with instant download',
+      ],
+    },
+    audience: {
+      fr: [
+        'Débutants et curieux de l’IA',
+        'Entrepreneurs et porteurs de projets',
+        'Créateurs de contenu et étudiants',
+        'Développeurs souhaitant découvrir une nouvelle méthode de travail',
+      ],
+      en: [
+        'Beginners and anyone curious about AI',
+        'Entrepreneurs and project founders',
+        'Content creators and students',
+        'Developers exploring a new workflow',
+      ],
+    },
   },
   {
     id: 'le-goatcode-complet-en-main',
@@ -193,5 +241,96 @@ export const BOOKS: BookItem[] = [
         },
       },
     ],
+  },
+  {
+    id: 'epargner-meme-avec-un-petit-salaire',
+    number: '03',
+    title: 'ÉPARGNER MÊME AVEC UN PETIT SALAIRE',
+    tagline: {
+      fr: 'Reprenez le contrôle de votre argent, même avec un revenu modeste',
+      en: 'Take back control of your money, even on a modest income',
+    },
+    url: 'https://codecontenu.mychariow.store/prd_jkolsmbf',
+    coverImage: '/books/epargner-cover.jpg',
+    coverAlt: {
+      fr: 'Couverture du guide Épargner même avec un petit salaire',
+      en: 'Cover of the guide Épargner même avec un petit salaire',
+    },
+    gallery: [
+      {
+        src: '/books/epargner-cover.jpg',
+        alt: {
+          fr: 'Couverture principale de Épargner même avec un petit salaire',
+          en: 'Primary cover of Épargner même avec un petit salaire',
+        },
+      },
+    ],
+    promoPriceUsd: '24,39 $',
+    format: {
+      fr: 'Ressource numérique téléchargeable · 3 fichiers (152 pages)',
+      en: 'Downloadable digital resource · 3 files (152 pages)',
+    },
+    pageCount: 152,
+    fileCount: 3,
+    freePreview: true,
+    description: {
+      fr: 'Un guide pratique conçu pour mieux gérer votre argent, maîtriser vos dépenses et commencer à mettre de côté même avec des revenus modestes, grâce à des méthodes concrètes et des exercices pratiques.',
+      en: 'A practical guide designed to help you manage your money, control spending, and start saving even on a modest income through actionable methods and exercises.',
+    },
+    files: [
+      {
+        name: {
+          fr: 'Épargner même avec un petit salaire',
+          en: 'Épargner même avec un petit salaire',
+        },
+        pages: 59,
+      },
+      {
+        name: {
+          fr: 'Le Carnet de Bonus',
+          en: 'Le Carnet de Bonus',
+        },
+        pages: 47,
+      },
+      {
+        name: {
+          fr: 'Méthodes et Solutions Concrètes',
+          en: 'Méthodes et Solutions Concrètes',
+        },
+        pages: 46,
+      },
+    ],
+    learnings: {
+      fr: [
+        'Économiser même avec un revenu limité',
+        'Mieux organiser son budget mensuel',
+        'Identifier et réduire les dépenses inutiles',
+        'Mettre de l’argent de côté régulièrement avec des méthodes simples',
+        'Faire face aux imprévus avec des solutions concrètes',
+        'Développer une discipline financière durable',
+      ],
+      en: [
+        'Save money even on a limited income',
+        'Organize a clear monthly budget',
+        'Identify and cut unnecessary expenses',
+        'Set money aside regularly using simple methods',
+        'Handle unexpected costs with practical solutions',
+        'Build lasting financial discipline',
+      ],
+    },
+    included: {
+      fr: [
+        'Ebook 1 : Épargner même avec un petit salaire (59 pages)',
+        'Ebook 2 : Le Carnet de Bonus (47 pages)',
+        'Ebook 3 : Méthodes et Solutions Concrètes (46 pages)',
+        'Téléchargement numérique après achat',
+      ],
+      en: [
+        'Ebook 1: Épargner même avec un petit salaire (59 pages)',
+        'Ebook 2: Le Carnet de Bonus (47 pages)',
+        'Ebook 3: Méthodes et Solutions Concrètes (46 pages)',
+        'Instant digital download after purchase',
+      ],
+    },
   },
 ];

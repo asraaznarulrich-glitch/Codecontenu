@@ -23,9 +23,9 @@ export function ValuePropositionSection() {
         {VALUE_POINTS.map((point) => (
           <article
             key={point.number}
-            className="group editorial-lift bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] hover:border-[#1F4A3E]/45 dark:hover:border-[#7EB8A6]/45 rounded-sm p-6 space-y-3"
+            className="bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] hover:border-[#1F4A3E]/45 dark:hover:border-[#7EB8A6]/45 rounded-sm p-6 space-y-3 transition-colors"
           >
-            <span className="inline-block font-mono text-[12px] tabular-nums text-[#1F4A3E] dark:text-[#7EB8A6] transition-transform duration-200 group-hover:translate-x-0.5">
+            <span className="inline-block font-mono text-[12px] tabular-nums text-[#1F4A3E] dark:text-[#7EB8A6]">
               {point.number}
             </span>
             <p className="text-[14px] leading-relaxed text-[#5A544B] dark:text-[#B3AB9C]">

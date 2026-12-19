@@ -245,7 +245,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       '/livres': {
         title: 'Livres & guides numériques — Codecontenu',
         description:
-          'Guides numériques téléchargeables sur le vibe coding et le développement web : Tout sur le Vibe Coding et Le GoatCode Complet en Main sur Chariow.',
+          'Guides numériques téléchargeables sur Chariow : Tout sur le Vibe Coding, Le GoatCode Complet en Main et Épargner même avec un petit salaire.',
       },
       '/services': {
         title: 'Services & tarifs publiés — Codecontenu',
@@ -281,7 +281,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       metrics: {
         projectsCount: '4',
         projectsLabel: 'projets en ligne',
-        guidesCount: '2',
+        guidesCount: '3',
         guidesLabel: 'guides numériques',
         channelsCount: '4',
         channelsLabel: 'canaux actifs',
@@ -493,7 +493,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       '/livres': {
         title: 'Books & digital guides — Codecontenu',
         description:
-          'Instant-download digital guides on vibe coding and web building: Tout sur le Vibe Coding and Le GoatCode Complet en Main on Chariow.',
+          'Instant-download digital guides on Chariow: Tout sur le Vibe Coding, Le GoatCode Complet en Main, and Épargner même avec un petit salaire.',
       },
       '/services': {
         title: 'Services & published pricing — Codecontenu',
@@ -529,7 +529,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       metrics: {
         projectsCount: '4',
         projectsLabel: 'live projects',
-        guidesCount: '2',
+        guidesCount: '3',
         guidesLabel: 'digital guides',
         channelsCount: '4',
         channelsLabel: 'active channels',
