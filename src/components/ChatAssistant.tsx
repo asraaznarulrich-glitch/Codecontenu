@@ -109,7 +109,7 @@ export function ChatAssistant() {
   }, [isOpen, locale]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    messagesEndRef.current?.scrollIntoView({ behavior: 'auto', block: 'end' });
   }, [messages, isLoading]);
 
   const sendMessage = async (rawQuestion: string) => {
