@@ -3,6 +3,7 @@ import express, { type Request, type Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aiRouter, createRateLimiter } from './backend/index.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -11,19 +12,10 @@ const PORT = Number(process.env.PORT) || 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
 // Lightweight per-IP rate limiting (in-memory, zero cookies)
-const rateBuckets = new Map<string, { count: number; resetAt: number }>();
-const RATE_LIMIT_MAX = 8;
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const formRateLimiter = createRateLimiter(8, 10 * 60 * 1000);
 
 function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const bucket = rateBuckets.get(ip);
-  if (!bucket || now > bucket.resetAt) {
-    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    return false;
-  }
-  bucket.count += 1;
-  return bucket.count > RATE_LIMIT_MAX;
+  return formRateLimiter.isLimited(ip);
 }
 
 function escapeHtml(value: string): string {
@@ -108,6 +100,8 @@ async function startServer() {
   app.get('/api/health', (_req: Request, res: Response) => {
     res.json({ ok: true });
   });
+
+  app.use('/api/ai', aiRouter);
 
   app.post('/api/contact', async (req: Request, res: Response) => {
     const ip = req.ip || 'unknown';
