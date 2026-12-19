@@ -13,49 +13,8 @@ const RATE_LIMIT_MAX = 12;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 
 /**
- * Rotation automatique toutes les 3 heures entre les 2 API (jamais appelées en même temps).
- * Bascule automatique vers l'API de secours après 2 échecs consécutifs de l'API active.
+ * Gemini is the fixed primary provider. The secondary API is only used as fallback.
  */
-const parsedRotationHours = Number(process.env.AI_ROTATION_HOURS);
-const ROTATION_HOURS =
-  Number.isFinite(parsedRotationHours) && parsedRotationHours > 0
-    ? parsedRotationHours
-    : 3;
-const ROTATION_INTERVAL_MS = ROTATION_HOURS * 60 * 60 * 1000;
-const FAILOVER_THRESHOLD = 2;
-
-const rotationState = {
-  slotIndex: -1,
-  consecutiveFailures: 0,
-  failedOver: false,
-  lastErrorAt: null,
-};
-
-function getCurrentSlotInfo(now = Date.now()) {
-  const slotIndex = Math.floor(now / ROTATION_INTERVAL_MS);
-  if (rotationState.slotIndex !== slotIndex) {
-    rotationState.slotIndex = slotIndex;
-    rotationState.consecutiveFailures = 0;
-    rotationState.failedOver = false;
-    rotationState.lastErrorAt = null;
-  }
-
-  const scheduledProvider = slotIndex % 2 === 0 ? 'gemini' : 'secondary';
-  const backupProvider = scheduledProvider === 'gemini' ? 'secondary' : 'gemini';
-  const nextRotationAt = new Date((slotIndex + 1) * ROTATION_INTERVAL_MS).toISOString();
-
-  return {
-    slotIndex,
-    scheduledProvider,
-    backupProvider,
-    nextRotationAt,
-  };
-}
-
-function getOtherProvider(provider) {
-  return provider === 'gemini' ? 'secondary' : 'gemini';
-}
-
 function isPlaceholder(value) {
   return (
     !value ||
@@ -146,21 +105,6 @@ function resolveActiveProvider() {
     geminiReady,
     secondaryReady,
   };
-}
-
-function recordProviderSuccess(provider, scheduledProvider) {
-  if (provider === scheduledProvider) {
-    rotationState.consecutiveFailures = 0;
-  }
-}
-
-function recordScheduledFailure() {
-  rotationState.consecutiveFailures += 1;
-  rotationState.lastErrorAt = new Date().toISOString();
-  if (rotationState.consecutiveFailures >= FAILOVER_THRESHOLD) {
-    rotationState.failedOver = true;
-  }
-  return rotationState.failedOver;
 }
 
 /**
@@ -579,7 +523,6 @@ function buildStatusPayload(locale) {
       status.activeProvider === 'gemini'
         ? DEFAULT_GEMINI_MODEL
         : DEFAULT_SECONDARY_MODEL,
-    activeProvider: status.activeProvider,
     activeProvider: status.activeProvider,
     backupProvider: status.backupProvider,
     failoverActive: false,
