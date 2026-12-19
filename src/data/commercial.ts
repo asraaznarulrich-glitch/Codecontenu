@@ -12,6 +12,8 @@ export interface CommercialOffer {
     fr: string[];
     en: string[];
   };
+  image: string;
+  imageAlt: LocalizedText;
   whatsappMessage: LocalizedText;
 }
 
@@ -121,6 +123,11 @@ export const COMMERCIAL_OFFERS: CommercialOffer[] = [
         'Social media integration',
       ],
     },
+    image: '/src/assets/images/offer_portfolio_pro_1797703987125.jpg',
+    imageAlt: {
+      fr: 'Ordinateur portable sur un bureau en chêne affichant un portfolio professionnel moderne et minimaliste',
+      en: 'Laptop on a warm oak desk displaying a modern minimalist professional portfolio',
+    },
     whatsappMessage: {
       fr: 'Bonjour Codecontenu, je souhaite commander l’offre Portfolio professionnel (à partir de 50 000 FCFA). Pouvons-nous échanger sur mon projet ?',
       en: 'Hello Codecontenu, I would like to order the Professional Portfolio offer (starting at 50,000 FCFA). Can we discuss my project?',
@@ -166,6 +173,11 @@ export const COMMERCIAL_OFFERS: CommercialOffer[] = [
         'Google Analytics',
       ],
     },
+    image: '/src/assets/images/offer_site_vitrine_v2_1797704003445.jpg',
+    imageAlt: {
+      fr: 'Ordinateur portable sur un bureau en travertin présentant un site vitrine d’entreprise lumineux et structuré',
+      en: 'Laptop on a travertine desk presenting a bright, structured business showcase website',
+    },
     whatsappMessage: {
       fr: 'Bonjour Codecontenu, je souhaite commander l’offre Site vitrine (à partir de 75 000 FCFA). Pouvons-nous discuter de mes besoins et du délai ?',
       en: 'Hello Codecontenu, I would like to order the Business Showcase Site offer (starting at 75,000 FCFA). Can we discuss my requirements and timeline?',
@@ -205,6 +217,11 @@ export const COMMERCIAL_OFFERS: CommercialOffer[] = [
         'Mobile optimization',
         'Tracking tools integration if needed',
       ],
+    },
+    image: '/src/assets/images/offer_landing_page_v2_1797704003750.jpg',
+    imageAlt: {
+      fr: 'Ordinateur portable et smartphone côte à côte affichant une landing page de conversion épurée',
+      en: 'Laptop and smartphone side by side displaying a sleek conversion landing page',
     },
     whatsappMessage: {
       fr: 'Bonjour Codecontenu, je souhaite commander l’offre Landing page (à partir de 35 000 FCFA). Voici mon besoin :',

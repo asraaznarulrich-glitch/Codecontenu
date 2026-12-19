@@ -99,12 +99,8 @@ export interface Translations {
     titlePrefix: string;
     titleItalic: string;
     intro: string;
-    customersProof: string;
-    instantDownload: string;
-    freePreview: string;
     buyBtn: string;
     storeBtn: string;
-    currencyNote: string;
     contentsTitle: string;
     filesTitle: string;
     pagesUnit: string;
@@ -342,12 +338,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       titlePrefix: 'Guides ',
       titleItalic: 'numériques',
       intro: 'Des ressources directes, concrètes et téléchargeables immédiatement pour apprendre à construire avec le web et l’IA.',
-      customersProof: '8+ clients',
-      instantDownload: 'Téléchargement immédiat',
-      freePreview: 'Aperçu gratuit avant achat',
       buyBtn: 'Acheter',
       storeBtn: 'Voir la boutique Chariow',
-      currencyNote: 'Les prix sont affichés en dollars ; le prix peut s’afficher dans ta devise sur Chariow.',
       contentsTitle: 'Contenu',
       filesTitle: 'Fichiers inclus',
       pagesUnit: 'pages',
@@ -414,7 +406,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       languagesLabel: 'Langues',
       languagesValue: 'Français et anglais',
       channelsLabel: 'Réseaux',
-      privacyNote: 'Aucun cookie, aucune publicité. Les informations envoyées servent uniquement à répondre à votre demande.',
+      privacyNote: 'Vos coordonnées restent strictement confidentielles. Réponse sous 48 heures ouvrées.',
     },
     forms: {
       name: 'Nom complet',
@@ -594,12 +586,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       titlePrefix: 'Digital ',
       titleItalic: 'guides',
       intro: 'Focused, practical resources with instant download to help you understand and build on the web with AI.',
-      customersProof: '8+ customers',
-      instantDownload: 'Instant download',
-      freePreview: 'Free preview before purchase',
       buyBtn: 'Buy now',
       storeBtn: 'Visit Chariow store',
-      currencyNote: 'Prices are listed in USD; Chariow may display the equivalent in your local currency.',
       contentsTitle: 'Contents',
       filesTitle: 'Included files',
       pagesUnit: 'pages',
@@ -666,7 +654,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       languagesLabel: 'Languages',
       languagesValue: 'French and English',
       channelsLabel: 'Socials',
-      privacyNote: 'No cookies, no ads. Messages sent through this form are used solely to reply to your inquiry.',
+      privacyNote: 'Your details remain strictly confidential. Expect a reply within 48 business hours.',
     },
     forms: {
       name: 'Full name',

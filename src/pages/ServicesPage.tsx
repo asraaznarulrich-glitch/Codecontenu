@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { BriefForm } from '../components/BriefForm';
 import { CollaborationTermsSection } from '../components/CollaborationTermsSection';
+import { Reveal } from '../components/Reveal';
 import { SectionHeading } from '../components/SectionHeading';
 import { ServiceCard } from '../components/ServiceCard';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -73,72 +74,78 @@ export function ServicesPage({
       </div>
 
       {/* Section 01: How it works — 4 steps */}
-      <section className="mt-20 sm:mt-24 pt-14 border-t border-[#DDD5C7] dark:border-[#2E2A25]">
-        <SectionHeading
-          number="01"
-          prefix={t.services.processPrefix}
-          italicWord={t.services.processItalic}
-          className="mb-10"
-        />
+      <Reveal>
+        <section className="mt-20 sm:mt-24 pt-14 border-t border-[#DDD5C7] dark:border-[#2E2A25]">
+          <SectionHeading
+            number="01"
+            prefix={t.services.processPrefix}
+            italicWord={t.services.processItalic}
+            className="mb-10"
+          />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {PROCESS_STEPS.map((step) => (
-            <div key={step.number} className="space-y-2.5">
-              <p className="font-mono text-[12px] tabular-nums text-[#1F4A3E] dark:text-[#7EB8A6]">
-                {step.number}
-              </p>
-              <h3 className="font-serif text-[21px] leading-snug text-[#1B1917] dark:text-[#F3EFE6]">
-                {step.title[locale]}
-              </h3>
-              <p className="text-[14px] leading-relaxed text-[#5A544B] dark:text-[#B3AB9C]">
-                {step.description[locale]}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {PROCESS_STEPS.map((step) => (
+              <div key={step.number} className="space-y-2.5">
+                <p className="font-mono text-[12px] tabular-nums text-[#1F4A3E] dark:text-[#7EB8A6]">
+                  {step.number}
+                </p>
+                <h3 className="font-serif text-[21px] leading-snug text-[#1B1917] dark:text-[#F3EFE6]">
+                  {step.title[locale]}
+                </h3>
+                <p className="text-[14px] leading-relaxed text-[#5A544B] dark:text-[#B3AB9C]">
+                  {step.description[locale]}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Section 02: Services FAQ */}
-      <section className="mt-20 sm:mt-24 pt-14 border-t border-[#DDD5C7] dark:border-[#2E2A25] grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-4">
-          <SectionHeading
-            number="02"
-            prefix={t.services.faqPrefix}
-            italicWord={t.services.faqItalic}
-          />
-        </div>
-        <div className="lg:col-span-8 divide-y divide-[#DDD5C7] dark:divide-[#2E2A25] border-y border-[#DDD5C7] dark:border-[#2E2A25]">
-          {SERVICE_FAQ.map((item, idx) => {
-            const isOpen = openFaqIdx === idx;
-            return (
-              <div key={item.question.fr} className="py-4">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                  aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between gap-4 text-left py-1 text-[16px] font-medium text-[#1B1917] dark:text-[#F3EFE6] cursor-pointer"
-                >
-                  <span>{item.question[locale]}</span>
-                  <ChevronDown
-                    className={`w-4 h-4 shrink-0 text-[#5A544B] dark:text-[#B3AB9C] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-                {isOpen && (
-                  <p className="pt-3 pb-1 text-[14.5px] leading-relaxed text-[#5A544B] dark:text-[#B3AB9C] max-w-2xl">
-                    {item.answer[locale]}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <Reveal>
+        <section className="mt-20 sm:mt-24 pt-14 border-t border-[#DDD5C7] dark:border-[#2E2A25] grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <SectionHeading
+              number="02"
+              prefix={t.services.faqPrefix}
+              italicWord={t.services.faqItalic}
+            />
+          </div>
+          <div className="lg:col-span-8 divide-y divide-[#DDD5C7] dark:divide-[#2E2A25] border-y border-[#DDD5C7] dark:border-[#2E2A25]">
+            {SERVICE_FAQ.map((item, idx) => {
+              const isOpen = openFaqIdx === idx;
+              return (
+                <div key={item.question.fr} className="py-4">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-4 text-left py-1 text-[16px] font-medium text-[#1B1917] dark:text-[#F3EFE6] cursor-pointer"
+                  >
+                    <span>{item.question[locale]}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 text-[#5A544B] dark:text-[#B3AB9C] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="pt-3 pb-1 text-[14.5px] leading-relaxed text-[#5A544B] dark:text-[#B3AB9C] max-w-2xl">
+                      {item.answer[locale]}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </Reveal>
 
       {/* Section 03: Collaboration terms */}
-      <CollaborationTermsSection number="03" embedded />
+      <Reveal>
+        <CollaborationTermsSection number="03" embedded />
+      </Reveal>
 
       {/* Section 04: Project brief form */}
       <section

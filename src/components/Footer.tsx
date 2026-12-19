@@ -13,8 +13,10 @@ export function Footer({ onNavigate }: FooterProps) {
   const { t } = useLanguage();
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, route: RoutePath) => {
-    e.preventDefault();
-    onNavigate(route);
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      onNavigate(route);
+    }
   };
 
   return (

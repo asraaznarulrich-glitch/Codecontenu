@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { BackToTopButton } from './components/BackToTopButton';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
@@ -76,27 +77,30 @@ function PortfolioShell({
       <Header currentRoute={route} onNavigate={onNavigate} />
 
       <main id="main-content" className="flex-1 pt-16">
-        {route === '/' && <HomePage onNavigate={onNavigate} />}
-        {route === '/portfolio' && <PortfolioPage />}
-        {route === '/livres' && <BooksPage />}
-        {route === '/services' &&
-          (activeService ? (
-            <ServiceDetailPage
-              service={activeService}
-              onNavigate={onNavigate}
-              onNavigateService={onNavigateService}
-            />
-          ) : (
-            <ServicesPage
-              initialBriefServiceId={briefServiceId}
-              onViewService={onNavigateService}
-            />
-          ))}
-        {route === '/reseaux' && <SocialsPage />}
-        {route === '/contact' && <ContactPage />}
+        <div key={`${route}-${activeServiceId ?? ''}`} className="page-enter">
+          {route === '/' && <HomePage onNavigate={onNavigate} />}
+          {route === '/portfolio' && <PortfolioPage />}
+          {route === '/livres' && <BooksPage />}
+          {route === '/services' &&
+            (activeService ? (
+              <ServiceDetailPage
+                service={activeService}
+                onNavigate={onNavigate}
+                onNavigateService={onNavigateService}
+              />
+            ) : (
+              <ServicesPage
+                initialBriefServiceId={briefServiceId}
+                onViewService={onNavigateService}
+              />
+            ))}
+          {route === '/reseaux' && <SocialsPage />}
+          {route === '/contact' && <ContactPage />}
+        </div>
       </main>
 
       <Footer onNavigate={onNavigate} />
+      <BackToTopButton />
     </div>
   );
 }
@@ -118,6 +122,7 @@ export default function App() {
       const next = resolveRoute(window.location.pathname);
       setRoute(next.route);
       setActiveServiceId(next.serviceId);
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -131,7 +136,7 @@ export default function App() {
     if (window.location.pathname !== targetPath) {
       window.history.pushState({}, '', targetPath);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
 
   const handleNavigate = (
@@ -150,7 +155,7 @@ export default function App() {
     }
     setRoute(next);
     if (!options?.briefServiceId) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     }
   };
 

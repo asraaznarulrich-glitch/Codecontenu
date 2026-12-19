@@ -21,14 +21,15 @@ export function BookCard({ book, previewOnly = false }: BookCardProps) {
 
   if (previewOnly) {
     return (
-      <article className="flex flex-col sm:flex-row bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] rounded-sm overflow-hidden">
-        <div className="sm:w-44 lg:w-48 shrink-0 aspect-[4/3] sm:aspect-auto bg-[#EFE9DE] dark:bg-[#25221E] border-b sm:border-b-0 sm:border-r border-[#DDD5C7] dark:border-[#2E2A25]">
+      <article className="group editorial-lift flex flex-col sm:flex-row bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] hover:border-[#1B1917]/35 dark:hover:border-[#F3EFE6]/30 rounded-sm overflow-hidden">
+        <div className="sm:w-44 lg:w-48 shrink-0 aspect-[4/3] sm:aspect-auto bg-[#EFE9DE] dark:bg-[#25221E] border-b sm:border-b-0 sm:border-r border-[#DDD5C7] dark:border-[#2E2A25] overflow-hidden">
           <SafeImage
             src={book.coverImage}
             alt={book.coverAlt[locale]}
             fallbackTitle={book.title}
             containerClassName="w-full h-full"
             objectFit="cover"
+            className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         </div>
         <div className="flex flex-col flex-1 p-6">
@@ -36,8 +37,6 @@ export function BookCard({ book, previewOnly = false }: BookCardProps) {
             <span className="font-mono tabular-nums">{book.number}</span>
             <span aria-hidden="true">·</span>
             <span>{book.pageCount} {t.books.pagesUnit}</span>
-            <span aria-hidden="true">·</span>
-            <span>{t.books.instantDownload}</span>
           </div>
           <h3 className="font-serif text-[22px] leading-snug text-[#1B1917] dark:text-[#F3EFE6] mb-2">
             {book.title}
@@ -58,10 +57,10 @@ export function BookCard({ book, previewOnly = false }: BookCardProps) {
               href={book.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-[13px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors whitespace-nowrap shrink-0"
+              className="group/buy btn-press inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 text-[13px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors whitespace-nowrap shrink-0"
             >
               <span>{t.books.buyBtn}</span>
-              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/buy:translate-x-0.5 group-hover/buy:-translate-y-0.5" aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -70,18 +69,20 @@ export function BookCard({ book, previewOnly = false }: BookCardProps) {
   }
 
   return (
-    <article className="bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] rounded-sm overflow-hidden">
+    <article className="editorial-lift bg-[#FAF8F4] dark:bg-[#1C1A17] border border-[#DDD5C7] dark:border-[#2E2A25] hover:border-[#1B1917]/30 dark:hover:border-[#F3EFE6]/25 rounded-sm overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         {/* Visual column */}
         <div className="lg:col-span-5 flex flex-col bg-[#EFE9DE]/70 dark:bg-[#25221E]/60 border-b lg:border-b-0 lg:border-r border-[#DDD5C7] dark:border-[#2E2A25] p-5 sm:p-6">
           <div className="flex-1 flex items-center justify-center min-h-[260px] sm:min-h-[340px]">
-            <SafeImage
-              src={activeImage.src}
-              alt={activeImage.alt[locale]}
-              fallbackTitle={book.title}
-              containerClassName="w-full h-full max-h-[460px] rounded-sm flex items-center justify-center"
-              objectFit="contain"
-            />
+            <div key={activeImage.src} className="page-enter w-full h-full flex items-center justify-center">
+              <SafeImage
+                src={activeImage.src}
+                alt={activeImage.alt[locale]}
+                fallbackTitle={book.title}
+                containerClassName="w-full h-full max-h-[460px] rounded-sm flex items-center justify-center"
+                objectFit="contain"
+              />
+            </div>
           </div>
 
           {book.gallery.length > 1 && (
@@ -93,7 +94,7 @@ export function BookCard({ book, previewOnly = false }: BookCardProps) {
                   onClick={() => setActiveImageIdx(idx)}
                   aria-label={`${idx === 0 ? t.books.coverLabel : `${t.books.previewLabel} ${idx}`} — ${book.title}`}
                   aria-pressed={activeImageIdx === idx}
-                  className={`relative w-16 h-16 shrink-0 rounded-sm overflow-hidden border transition-colors cursor-pointer ${
+                  className={`btn-press relative w-16 h-16 shrink-0 rounded-sm overflow-hidden border transition-[border-color,opacity,transform] duration-200 cursor-pointer ${
                     activeImageIdx === idx
                       ? 'border-[#1F4A3E] dark:border-[#7EB8A6] ring-1 ring-[#1F4A3E] dark:ring-[#7EB8A6]'
                       : 'border-[#DDD5C7] dark:border-[#2E2A25] opacity-75 hover:opacity-100'
@@ -119,12 +120,6 @@ export function BookCard({ book, previewOnly = false }: BookCardProps) {
               <span className="font-mono tabular-nums">{book.number}</span>
               <span aria-hidden="true">·</span>
               <span>{book.format[locale]}</span>
-              {book.freePreview && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{t.books.freePreview}</span>
-                </>
-              )}
             </div>
 
             <h2 className="font-serif text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.15] text-[#1B1917] dark:text-[#F3EFE6]">
@@ -144,28 +139,23 @@ export function BookCard({ book, previewOnly = false }: BookCardProps) {
 
           {/* Pricing + purchase block */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-5 border-y border-[#DDD5C7] dark:border-[#2E2A25]">
-            <div className="space-y-1">
-              <div className="flex items-baseline gap-3 tabular-nums">
-                <span className="text-[16px] text-[#5A544B] dark:text-[#B3AB9C] line-through">
-                  {book.originalPriceUsd}
-                </span>
-                <span className="font-serif text-[32px] leading-none text-[#1B1917] dark:text-[#F3EFE6]">
-                  {book.promoPriceUsd}
-                </span>
-              </div>
-              <p className="text-[12.5px] text-[#5A544B] dark:text-[#B3AB9C]">
-                {t.books.instantDownload} · {t.books.customersProof}
-              </p>
+            <div className="flex items-baseline gap-3 tabular-nums">
+              <span className="text-[16px] text-[#5A544B] dark:text-[#B3AB9C] line-through">
+                {book.originalPriceUsd}
+              </span>
+              <span className="font-serif text-[32px] leading-none text-[#1B1917] dark:text-[#F3EFE6]">
+                {book.promoPriceUsd}
+              </span>
             </div>
 
             <a
               href={book.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors whitespace-nowrap shrink-0"
+              className="group/buy btn-press inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 text-[14px] font-medium text-[#F6F2EA] dark:text-[#131210] bg-[#1F4A3E] dark:bg-[#7EB8A6] hover:bg-[#17382F] dark:hover:bg-[#91C8B7] rounded-sm transition-colors whitespace-nowrap shrink-0"
             >
               <span>{t.books.buyBtn}</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover/buy:translate-x-0.5 group-hover/buy:-translate-y-0.5" aria-hidden="true" />
             </a>
           </div>
 
