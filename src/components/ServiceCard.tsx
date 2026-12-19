@@ -26,10 +26,10 @@ const SERVICE_VISUALS: Record<string, { src: string; alt: { fr: string; en: stri
     },
   },
   'integration-ia': {
-    src: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85',
+    src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85',
     alt: {
-      fr: 'Visualisation technologique de l’intelligence artificielle et des données',
-      en: 'Technology visualization of artificial intelligence and data',
+      fr: 'Composants électroniques et circuits d’une infrastructure informatique',
+      en: 'Electronic components and circuitry in a computing infrastructure',
     },
   },
   'maintenance-web': {
