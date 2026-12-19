@@ -6,7 +6,7 @@ import {
   methodNotAllowed,
   sanitizeText,
   sendViaResend,
-} from './_shared.mjs';
+} from '../lib/email.mjs';
 
 export default async function handler(request) {
   if (request.method !== 'POST') return methodNotAllowed();
