@@ -27,6 +27,7 @@
 @layer base {
   html {
     scrollbar-gutter: stable;
+    scroll-behavior: auto;
     font-family: var(--font-sans);
     background-color: var(--color-cream);
     color: var(--color-ink);
@@ -38,8 +39,8 @@
   }
 
   body {
-    overflow-x: hidden;
     min-height: 100vh;
+    overflow-x: hidden;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -53,6 +54,11 @@
     font-family: var(--font-serif);
     text-wrap: balance;
     font-optical-sizing: auto;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
   }
 
   :focus-visible {
@@ -89,18 +95,24 @@
   opacity: 1;
 }
 
-/* Stable, zero-motion utility classes */
-.editorial-lift {
-  transition:
-    border-color 150ms ease,
-    background-color 150ms ease;
+/* Permanent calm-motion mode: no animated entrances, hover lifts or transitions. */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
 }
 
-.btn-press {
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
+.editorial-lift,
+.btn-press,
+.page-enter,
+.drawer-enter,
+.modal-enter,
+.reveal-block,
+.reveal-block.is-visible {
+  animation: none !important;
+  transition: none !important;
 }
 
 .page-enter,
@@ -108,39 +120,9 @@
 .modal-enter,
 .reveal-block,
 .reveal-block.is-visible {
-  opacity: 1;
-  transform: none;
-  animation: none;
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* Stable editorial experience: remove decorative movement and layout shifts. */
-html {
-  scroll-behavior: auto;
-}
-
-.reveal-block,
-.reveal-block.is-visible {
   opacity: 1 !important;
   transform: none !important;
-  transition: none !important;
-  will-change: auto;
-}
-
-.page-enter,
-.drawer-enter,
-.modal-enter {
-  animation: none !important;
+  will-change: auto !important;
 }
 
 .editorial-lift:hover,
@@ -150,17 +132,8 @@ html {
   transform: none !important;
 }
 
-img,
-svg {
-  animation: none;
-}
-
-
-/* Final motion lock: keep the portfolio calm and visually stable. */
-*,
-*::before,
-*::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto !important;
+  }
 }
