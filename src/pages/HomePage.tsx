@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
+import { AboutApproachSection } from '../components/AboutApproachSection';
 import { BookCard } from '../components/BookCard';
 import { CollaborationTermsSection } from '../components/CollaborationTermsSection';
 import { CommercialFaqSection } from '../components/CommercialFaqSection';
@@ -132,6 +133,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </dl>
         </div>
       </section>
+
+      {/* Professional approach: added context without visual clutter */}
+      <AboutApproachSection />
 
       {/* Problem -> Solution -> Benefit (focused editorial strip) */}
       <Reveal>
